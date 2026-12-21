@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="aihub-review-build" content="2026-12-21-r2">
+  <meta name="aihub-review-build" content="2026-12-21-r3">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Hub</title>
@@ -8403,7 +8403,11 @@ body {
 #projMgmtView .pm-legend {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:var(--kd-spacing-xs);}
 #projMgmtView .pm-legend i {inline-size:var(--kd-spacing-xs);block-size:var(--kd-spacing-xs);background:var(--pm-color);border-radius:var(--kd-border-radius-circle);}
 #projMgmtView .pm-legend button[data-pm-series][aria-pressed="false"] {opacity:.55;}
-#projMgmtView .pm-chart {block-size:calc(var(--kd-spacing-lg)*16);}
+#projMgmtView #pmDetailBody {grid-template-columns:minmax(0,1fr);}
+#projMgmtView #pmPane,#projMgmtView .pm-function-grid > div {min-inline-size:0;}
+#projMgmtView .pm-chart {block-size:calc(var(--kd-spacing-lg)*16);min-inline-size:0;}
+#projMgmtView .pm-chart > svg {display:block;inline-size:100%;block-size:100%;}
+@media(max-width:960px){#projMgmtView .pm-function-grid {grid-template-columns:minmax(0,1fr);}}
 #projMgmtView .pm-empty {grid-column:1/-1;text-align:center;color:var(--kd-color-text-secondary);padding:var(--kd-spacing-lg);}
 #projMgmtView .pm-pager {display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:var(--kd-spacing-xs);}
 #projMgmtView #pmPageSize {inline-size:calc(var(--kd-spacing-lg)*6);}
