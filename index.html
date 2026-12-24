@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="aihub-review-build" content="2026-12-23-r4">
+  <meta name="aihub-review-build" content="2026-12-24-r5">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Hub</title>
@@ -6324,6 +6324,10 @@ body {
 }
 
 .aihub-sidebar.is-collapsed .aihub-sidebar-footer > .kd-tooltip {
+  inset-inline-end: calc((var(--aihub-sidebar-collapsed) - var(--aihub-sidebar-icon-size)) / 2);
+  inline-size: var(--aihub-sidebar-icon-size);
+  display: flex;
+  justify-content: center;
   inset-block-end: calc(var(--kd-spacing-md) + var(--aihub-sidebar-icon-size) + var(--kd-spacing-sm));
 }
 
@@ -10263,6 +10267,388 @@ body {
 #secDialog #secObjectList .kd-menu-item-disabled,#secDialog #secObjectTrigger[aria-disabled=true] {opacity:var(--kd-opacity-disabled);cursor:not-allowed;}
 @media(max-width:1050px){#llmSecView .sec-engine-split {grid-template-columns:minmax(0,1fr);}#llmSecView .sec-engine-split .sec-live{border-inline-start:0;border-block-start:1px solid var(--kd-color-line-light);padding:var(--kd-spacing-md) 0 0;}}
 /* PLATFORM llm-sec CSS END */
+/* PLATFORM usage-mgmt CSS START */
+/* Page-specific layout; native KD component sizes and behavior inherited from the shared library. */
+#usageMgmtView{flex:1 1 0%;min-block-size:0;min-inline-size:0;max-inline-size:1504px;inline-size:100%;gap:var(--kd-spacing-lg);}
+#usageMgmtView .kd-message-banner-main{white-space:pre-line;}
+#contentPanel:has(>#usageMgmtView:not([hidden])){overflow:hidden;}
+#usageMgmtView .um-head{display:flex;flex:none;align-items:center;justify-content:space-between;gap:var(--kd-spacing-md);min-inline-size:0;}
+#usageMgmtView .um-head h1{margin:0;}
+#usageMgmtView .um-actions{display:flex;align-items:center;gap:var(--kd-spacing-sm);flex-wrap:wrap;}
+#usageMgmtView .um-main{display:flex;flex:1 1 0;flex-direction:column;gap:var(--kd-spacing-lg);min-block-size:0;min-inline-size:0;overflow:hidden;}
+#usageMgmtView .um-tabs{flex:none;}
+#usageMgmtView .um-tabs .kd-tabs-nav-list{display:flex;gap:var(--kd-spacing-lg);flex-wrap:wrap;}
+#usageMgmtView .um-tabs .kd-tabs-tab-bar{flex:none;white-space:nowrap;}
+#usageMgmtView .um-tools{display:flex;align-items:center;justify-content:space-between;gap:var(--kd-spacing-sm) var(--kd-spacing-md);flex-wrap:wrap;flex:none;min-inline-size:0;}
+#usageMgmtView .um-tools-start,#usageMgmtView .um-tools-end{display:flex;align-items:center;gap:var(--kd-spacing-sm);flex-wrap:wrap;min-inline-size:0;}
+#usageMgmtView .um-tools-end{margin-inline-start:auto;}
+#usageMgmtView .um-tools .pm-search{inline-size:min(100%,240px);max-inline-size:100%;min-inline-size:0;}
+#usageMgmtView .um-tools .pa-select{inline-size:min(100%,144px);min-inline-size:0;}
+#usageMgmtView .um-viewport{min-inline-size:0;min-block-size:0;overflow:auto;overscroll-behavior:contain;flex:1 1 0%;scrollbar-gutter:stable;}
+#usageMgmtView .um-viewport .kd-table{width:100%;border-radius:0;}
+#usageMgmtView .um-table table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;}
+#usageMgmtView .um-table .kd-table-header-tr{background:transparent;}
+#usageMgmtView .um-table .kd-table-header-th{background:var(--kd-color-fill-light);color:var(--kd-color-text-secondary);font-weight:var(--kd-font-weight-regular);white-space:nowrap;}
+#usageMgmtView .um-table .kd-table-header-th:first-child{border-start-start-radius:var(--kd-border-radius-large);border-end-start-radius:var(--kd-border-radius-large);}
+#usageMgmtView .um-table .kd-table-header-th:last-child{border-start-end-radius:var(--kd-border-radius-large);border-end-end-radius:var(--kd-border-radius-large);}
+#usageMgmtView .um-table .kd-table-cell{padding:8px 12px;min-height:44px;vertical-align:middle;overflow-wrap:anywhere;}
+#usageMgmtView .um-table .kd-table-row:is(:last-child,:hover,:has(+ .kd-table-row:hover))>.kd-table-cell{border-block-end-color:transparent;}
+#usageMgmtView .um-row-actions{display:flex;align-items:center;gap:12px;white-space:nowrap;}
+#usageMgmtView .um-row-actions .kd-button{padding-inline:0;}
+#usageMgmtView .um-pager{display:flex;justify-content:flex-end;flex:none;min-inline-size:0;}
+#usageMgmtView .um-pager:empty{display:none;}
+#usageMgmtView .um-empty{display:flex;flex:1 0 180px;align-items:center;justify-content:center;padding-block:16px;}
+#usageMgmtView .um-viewport:has(>.um-empty){display:flex;flex-direction:column;}
+#usageMgmtView .um-viewport:has(>.um-empty)>.um-table{flex:none;}
+#usageMgmtView .um-viewport>.um-empty{position:sticky;left:0;width:100%;}
+#usageMgmtView .um-modal{position:fixed;inset:0;margin:auto;block-size:fit-content;width:min(640px,calc(100vw - 32px));max-block-size:calc(100dvh - 32px);padding:0;border:0;border-radius:var(--kd-border-radius-extra-large);background:var(--kd-color-background-bottom,#fff);color:var(--kd-color-text-primary);box-shadow:var(--kd-box-shadow-large);overflow:hidden;}
+#usageMgmtView .um-modal[open]{display:flex;flex-direction:column;}
+#usageMgmtView .um-modal::backdrop{background:rgba(0,0,0,.4);}
+#usageMgmtView .um-modal .kd-modal-header,#usageMgmtView .um-modal .kd-modal-footer{flex:none;}
+#usageMgmtView .um-modal .kd-modal-title{margin:0;}
+#usageMgmtView .um-modal .kd-modal-close{width:24px;height:24px;min-width:24px;flex:none;}
+#usageMgmtView .um-modal .kd-modal-close svg{display:block;width:16px;height:16px;}
+#usageMgmtView .um-modal-body{display:grid;align-content:start;gap:var(--kd-spacing-lg);padding:8px 16px;min-block-size:0;overflow:auto;overscroll-behavior:contain;}
+#usageMgmtView .um-field{display:grid;align-content:start;gap:6px;min-inline-size:0;font-size:var(--kd-font-size-sub-base);}
+#usageMgmtView .um-field .kd-input,#usageMgmtView .um-field .kd-select,#usageMgmtView .um-field .kd-textarea{width:100%;min-inline-size:0;}
+#usageMgmtView .um-field .kd-form-required-mark{margin-inline-start:4px;color:var(--kd-color-text-error);}
+#usageMgmtView .um-field .kd-select-dropdown{min-inline-size:100%;max-block-size:240px;overflow:auto;}
+#usageMgmtView .um-field .um-drop-up .kd-select-dropdown{inset-block-start:auto;inset-block-end:calc(100% + 4px);margin-block-start:0;}
+#usageMgmtView .um-form-errors{margin:0;color:var(--kd-color-text-error);font-size:var(--kd-font-size-small);}
+@media (max-width:900px){#usageMgmtView .um-tools-end{margin-inline-start:0;}}
+/* Entry cards and the limit overview. */
+#usageMgmtView .um-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--kd-spacing-lg);align-items:stretch;max-inline-size:100%;overflow:auto;}
+#usageMgmtView .um-entry{display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:start;padding:20px 24px;min-inline-size:0;border:1px solid var(--kd-color-line-light);border-radius:var(--kd-border-radius-extra-large);background:var(--kd-color-background-bottom,#fff);color:var(--kd-color-text-primary);cursor:pointer;transition:background .16s,border-color .16s;min-block-size:108px;}
+#usageMgmtView .um-entry:hover{background:var(--kd-color-fill-thin);border-color:var(--kd-color-line-regular);}
+#usageMgmtView .um-entry:focus-visible{outline:2px solid var(--kd-color-line-public);outline-offset:2px;}
+#usageMgmtView .um-entry-title{font-size:var(--kd-font-size-middle);line-height:var(--kd-font-line-height-middle);font-weight:var(--kd-font-weight-bold);display:block;}
+#usageMgmtView .um-entry-note{display:block;color:var(--kd-color-text-secondary);font-size:var(--kd-font-size-sub-base);line-height:var(--kd-font-line-height-base);margin-block-start:6px;}
+#usageMgmtView .um-entry-arrow{display:inline-flex;flex:none;align-items:center;justify-content:center;width:24px;height:24px;color:var(--kd-color-icon-secondary);transform:rotate(180deg);}
+#usageMgmtView .um-entry-arrow svg{width:20px;height:20px;}
+#usageMgmtView .um-secondary-title{display:flex;align-items:center;gap:8px;min-inline-size:0;}
+#usageMgmtView .um-secondary-title .kd-button{flex:none;}
+#usageMgmtView .um-secondary-title [data-um-back]{inline-size:28px;min-inline-size:28px;block-size:28px;padding:0;}
+#usageMgmtView .um-secondary-title .kd-button svg{inline-size:16px;block-size:16px;}
+#usageMgmtView .um-product-filter{display:flex;align-items:center;gap:8px;white-space:nowrap;}
+#usageMgmtView .um-product-filter #umModelProduct{width:200px;min-width:0;}
+#usageMgmtView .um-rule-notice .kd-message-banner-main{width:100%;}
+#usageMgmtView .um-rule-notice .kd-message-banner-content,#usageMgmtView .um-rule-notice .kd-message-banner-text{flex:1;min-width:0;}
+#usageMgmtView .um-rule-notice-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+#usageMgmtView .um-rule-notice-line button{flex:none;color:var(--kd-color-text-public);white-space:nowrap;}
+#usageMgmtView .um-rule-notice [data-um-rule-full]{margin:8px 0 0;color:var(--kd-color-text-secondary);white-space:pre-line;}
+#usageMgmtView .um-rule-notice [data-um-rule-full][hidden]{display:none;}
+#usageMgmtView .um-panel-scroll{flex:1 1 0;min-block-size:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--kd-spacing-lg);padding-block-end:4px;}
+#usageMgmtView .um-section-title{font-size:var(--kd-font-size-middle);line-height:var(--kd-font-line-height-middle);font-weight:var(--kd-font-weight-bold);margin:0 0 12px;}
+#usageMgmtView .um-limit-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--kd-spacing-md);}
+#usageMgmtView .um-limit-card{min-inline-size:0;padding:16px;border:1px solid var(--kd-color-line-light);border-radius:var(--kd-border-radius-extra-large);background:var(--kd-color-background-bottom,#fff);display:flex;flex-direction:column;gap:12px;}
+#usageMgmtView .um-limit-card.um-all-product{max-inline-size:100%;}
+#usageMgmtView .um-limit-title{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:var(--kd-font-size-base);font-weight:var(--kd-font-weight-bold);line-height:var(--kd-font-line-height-base);margin:0;}
+#usageMgmtView .um-limit-metric{display:flex;flex-direction:column;gap:4px;}
+#usageMgmtView .um-limit-label{font-size:var(--kd-font-size-sub-base);color:var(--kd-color-text-secondary);}
+#usageMgmtView .um-limit-value{font-size:var(--kd-font-size-extra-large);line-height:var(--kd-font-line-height-extra-large);font-weight:var(--kd-font-weight-bold);font-variant-numeric:tabular-nums;}
+#usageMgmtView .um-limit-unit{font-size:var(--kd-font-size-sub-base);font-weight:400;margin-inline-start:5px;color:var(--kd-color-text-secondary);}
+#usageMgmtView .um-limit-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--kd-color-text-secondary);font-size:var(--kd-font-size-sub-base);}
+#usageMgmtView .um-limit-footer .kd-button{flex:none;}
+#usageMgmtView .um-all-product{display:grid;grid-template-columns:1fr 1fr;align-items:center;}
+#usageMgmtView .um-all-product .um-limit-footer{justify-content:flex-end;gap:16px;grid-column:2;grid-row:1/3;}
+#usageMgmtView .um-all-product .um-limit-title{grid-column:1;}
+#usageMgmtView .um-all-product .um-limit-metric{grid-column:1;}
+#usageMgmtView .um-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+#usageMgmtView .um-preview-head>div:first-child{flex:1 1 auto;min-inline-size:0;}
+@media(max-width:1050px){#usageMgmtView .um-limit-cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:700px){#usageMgmtView .um-entries,#usageMgmtView .um-limit-cards{grid-template-columns:minmax(0,1fr);}#usageMgmtView .um-all-product{display:flex;}#usageMgmtView .um-all-product .um-limit-footer{justify-content:space-between;}#usageMgmtView .um-head{flex-wrap:wrap;}}
+/* Rule settings */
+#usageMgmtView .um-rule-pane{display:flex;flex:1 1 0;flex-direction:column;gap:20px;min-block-size:0;min-inline-size:0;overflow:hidden;}
+#usageMgmtView .um-default-card{padding:16px;border:1px solid var(--kd-color-line-light);border-radius:var(--kd-border-radius-extra-large);display:flex;flex-direction:column;gap:12px;flex:none;}
+#usageMgmtView .um-default-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+#usageMgmtView .um-default-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font-size:var(--kd-font-size-base);font-weight:var(--kd-font-weight-bold);}
+#usageMgmtView .um-note{color:var(--kd-color-text-secondary);margin:0;font-size:var(--kd-font-size-sub-base);line-height:var(--kd-font-line-height-base);}
+#usageMgmtView .um-default-values{display:flex;gap:32px;align-items:start;flex-wrap:wrap;}
+#usageMgmtView .um-default-values dd,#usageMgmtView .um-default-values dt{margin:0;}
+#usageMgmtView .um-default-values dt{color:var(--kd-color-text-secondary);font-size:var(--kd-font-size-sub-base);margin-block-end:6px;}
+#usageMgmtView .um-default-values strong{font-size:var(--kd-font-size-middle);}
+#usageMgmtView .um-default-edit{display:grid;grid-template-columns:minmax(150px,1fr) minmax(120px,.8fr) minmax(180px,1fr);gap:12px;align-items:end;}
+#usageMgmtView .um-rules{display:flex;flex-direction:column;gap:12px;flex:1 1 0;min-block-size:0;min-inline-size:0;}
+#usageMgmtView .um-rules>.um-section-title{margin:0;}
+#usageMgmtView .um-rule-table table{min-inline-size:1200px;}
+#usageMgmtView .um-rule-table .kd-checkbox{margin:0;}
+#usageMgmtView .um-rule-table .kd-table-header-th:first-child,#usageMgmtView .um-rule-table .kd-table-cell:first-child{padding-inline:12px;}
+#usageMgmtView .um-check-cell{display:flex;align-items:center;justify-content:center;}
+#usageMgmtView .um-checked-row{background:var(--kd-color-state-hover);}
+#usageMgmtView .um-scope-trigger{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:0;}
+#usageMgmtView .um-selected-scope{display:flex;gap:4px;flex-wrap:wrap;align-items:center;}
+#usageMgmtView .um-field label{min-inline-size:0;}
+#usageMgmtView .um-field .kd-input-number{inline-size:100%;min-inline-size:0;}
+#usageMgmtView .um-field .kd-input-number:focus-within{border-color:var(--kd-color-line-public);}
+#usageMgmtView .um-field .kd-input-number input[type=number]{appearance:textfield;}
+#usageMgmtView .um-field .kd-input-number input[type=number]::-webkit-inner-spin-button,#usageMgmtView .um-field .kd-input-number input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+#usageMgmtView .um-form-inline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;}
+#usageMgmtView .um-rule-selector{display:grid;gap:8px;min-block-size:0;}
+#usageMgmtView .um-selector-list{max-block-size:284px;overflow:auto;display:grid;gap:4px;}
+#usageMgmtView .um-selector-row{display:flex;align-items:center;justify-content:space-between;padding:8px;border-radius:var(--kd-border-radius-large);cursor:pointer;gap:12px;min-inline-size:0;}
+#usageMgmtView .um-selector-row:hover{background:var(--kd-color-state-hover);}
+#usageMgmtView .um-selector-row .um-note{font-size:var(--kd-font-size-small);}
+#usageMgmtView .um-modal .kd-checkbox-original{position:absolute;inset:0;opacity:0;width:14px;height:14px;margin:0;}
+#usageMgmtView .kd-checkbox-input:has(.kd-checkbox-original:focus-visible) .kd-checkbox-inner{outline:2px solid var(--kd-color-line-public);outline-offset:2px;}
+#usageMgmtView .kd-checkbox.is-disabled,#usageMgmtView .kd-checkbox.is-disabled .kd-checkbox-input{cursor:not-allowed;}
+#usageMgmtView .um-rule-table .kd-table-cell:has(.kd-checkbox.is-disabled){cursor:not-allowed;}
+#usageMgmtView .um-modal-small{width:min(480px,calc(100vw - 32px));}
+#usageMgmtView .um-modal-wide{width:min(784px,calc(100vw - 32px));}
+#usageMgmtView .um-preview-table table{min-inline-size:520px;}
+#usageMgmtView .um-modal .um-preview-table{overflow:auto;}
+#usageMgmtView .um-modal .um-empty{min-block-size:180px;}
+#usageMgmtView .um-modal .um-empty .kd-empty-description{margin-block-start:0;}
+#usageMgmtView .um-rule-title{font-size:var(--kd-font-size-middle);font-weight:var(--kd-font-weight-bold);margin:0;}
+#usageMgmtView .um-scope-checkboxes{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;}
+@media(max-width:760px){#usageMgmtView .um-default-edit{grid-template-columns:1fr;}#usageMgmtView .um-form-inline{grid-template-columns:1fr;}#usageMgmtView .um-rule-pane{overflow:auto;}}
+/* Model preferences and usage alerts */
+#usageMgmtView .um-pref-rule{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:4px 0;}
+#usageMgmtView .um-pref-rule>div{min-inline-size:0;}
+#usageMgmtView .um-pref-rule .um-note{margin-block-end:6px;}
+#usageMgmtView .um-pref-rule strong{font-size:var(--kd-font-size-middle);font-weight:var(--kd-font-weight-semibold);}
+#usageMgmtView .um-pref-table table{min-inline-size:1110px;}
+#usageMgmtView .um-inline-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+#usageMgmtView .um-pref-switch{display:flex;align-items:center;gap:8px;}
+#usageMgmtView .um-modal .um-choice-list{display:flex;flex-wrap:wrap;gap:12px;}
+#usageMgmtView .um-modal .um-choice-list>label{display:inline-flex;align-items:center;gap:4px;}
+#usageMgmtView .um-alert-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start;flex:none;}
+#usageMgmtView .um-alert-config{display:flex;flex-direction:column;gap:20px;min-inline-size:0;}
+#usageMgmtView .um-alert-config section{display:grid;gap:12px;}
+#usageMgmtView .um-alert-config h2,#usageMgmtView .um-alert-preview h2{margin:0;font-size:var(--kd-font-size-middle);font-weight:var(--kd-font-weight-bold);}
+#usageMgmtView .um-alert-conditions{display:grid;gap:8px;}
+#usageMgmtView .um-alert-condition{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-inline-size:0;}
+#usageMgmtView .um-alert-condition .pa-select{inline-size:120px;max-inline-size:100%;min-inline-size:0;}
+#usageMgmtView .um-alert-condition .kd-input-number{inline-size:100px;}
+#usageMgmtView .um-alert-condition .kd-input-number input[type=number]{appearance:textfield;}
+#usageMgmtView .um-alert-condition .kd-input-number input[type=number]::-webkit-inner-spin-button,#usageMgmtView .um-alert-condition .kd-input-number input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
+#usageMgmtView .um-alert-condition .kd-button{flex:none;}
+#usageMgmtView .um-alert-preview{display:grid;gap:12px;align-content:start;}
+#usageMgmtView .um-notify-card{display:grid;gap:12px;padding:16px;border:1px solid var(--kd-color-line-light);border-radius:var(--kd-border-radius-extra-large);}
+#usageMgmtView .um-notify-head{display:flex;align-items:center;gap:8px;}
+#usageMgmtView .um-notify-card>p{margin:0;line-height:var(--kd-font-line-height-base);}
+#usageMgmtView .um-alert-footer{display:flex;justify-content:flex-end;}
+#usageMgmtView .um-modal .kd-radio-original{position:absolute;inset:0;opacity:0;width:14px;height:14px;margin:0;}
+#usageMgmtView .kd-radio-input:has(.kd-radio-original:focus-visible) .kd-radio-inner{outline:2px solid var(--kd-color-line-public);outline-offset:2px;}
+#usageMgmtView .um-radio-list{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+#usageMgmtView .um-dismiss-chip{display:inline-flex;align-items:center;gap:4px;}
+#usageMgmtView .um-dismiss-chip button{min-inline-size:16px;padding:0;inline-size:16px;block-size:16px;flex:none;}
+#usageMgmtView .um-dismiss-chip svg{width:12px;height:12px;}
+@media(max-width:950px){#usageMgmtView .um-alert-layout{grid-template-columns:minmax(0,1fr);}#usageMgmtView .um-pref-rule{grid-template-columns:repeat(2,minmax(0,1fr));}}
+/* Custom-model quota management */
+#usageMgmtView .um-model-group{display:flex;flex-direction:column;gap:12px;flex:none;}
+#usageMgmtView .um-model-group-head{display:flex;align-items:start;justify-content:space-between;gap:12px;}
+#usageMgmtView .um-model-group-head h2{font-size:var(--kd-font-size-middle);font-weight:var(--kd-font-weight-bold);line-height:var(--kd-font-line-height-middle);margin:0 0 4px;}
+#usageMgmtView .um-model-group-head>div{min-inline-size:0;}
+#usageMgmtView .um-model-rule-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+#usageMgmtView .um-model-card{border:1px solid var(--kd-color-line-light);border-radius:var(--kd-border-radius-extra-large);padding:16px;display:grid;gap:12px;min-inline-size:0;}
+#usageMgmtView .um-model-card-title{display:flex;align-items:center;justify-content:space-between;gap:8px;min-inline-size:0;}
+#usageMgmtView .um-model-card-title h3{font-weight:var(--kd-font-weight-bold);font-size:var(--kd-font-size-base);margin:0;overflow-wrap:anywhere;min-inline-size:0;}
+#usageMgmtView .um-model-card-body{display:grid;gap:10px;}
+#usageMgmtView .um-model-chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px;}
+#usageMgmtView .um-model-table table{min-inline-size:1190px;}
+#usageMgmtView .um-model-table table:has(col:nth-child(11)){min-inline-size:1330px;}
+#usageMgmtView .um-model-table .kd-table-cell:nth-last-child(3){white-space:nowrap;}
+#usageMgmtView .um-multi-select{position:relative;min-inline-size:0;width:100%;}
+#usageMgmtView .um-multi-panel{position:absolute;z-index:9;inset-inline:0;top:calc(100% + 4px);display:grid;gap:4px;background:var(--kd-color-background-bottom,#fff);border:1px solid var(--kd-color-line-light);border-radius:var(--kd-border-radius-extra-large);box-shadow:var(--kd-box-shadow-large);padding:6px;max-block-size:220px;overflow:auto;}
+#usageMgmtView .um-multi-panel[hidden]{display:none;}
+#usageMgmtView .um-multi-option{padding:8px;border-radius:var(--kd-border-radius-large);cursor:pointer;display:flex;align-items:center;gap:8px;}
+#usageMgmtView .um-multi-option:hover{background:var(--kd-color-state-hover);}
+#usageMgmtView .um-multi-option .kd-checkbox-original{position:absolute;inset:0;height:14px;width:14px;opacity:0;}
+#usageMgmtView .um-multi-select.is-up .um-multi-panel{top:auto;bottom:calc(100% + 4px);}
+@media(max-width:1050px){#usageMgmtView .um-model-rule-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:700px){#usageMgmtView .um-model-rule-grid{grid-template-columns:minmax(0,1fr);}}
+/* Drawer, member selection and preview. */
+#usageMgmtView .um-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(720px,100vw);max-inline-size:100vw;max-block-size:100dvh;height:100dvh;padding:0;border:0;border-radius:12px 0 0 12px;background:var(--kd-color-background-bottom,#fff);box-shadow:var(--kd-box-shadow-large);overflow:hidden;}
+#usageMgmtView .um-drawer[open]{display:flex;flex-direction:column;}
+#usageMgmtView .um-drawer::backdrop{background:rgba(0,0,0,.4);}
+#usageMgmtView .um-drawer>.um-modal-body{flex:1 1 0;display:flex;flex-direction:column;min-block-size:0;gap:16px;}
+#usageMgmtView .um-preview-empty{display:flex;flex:1 1 0;min-block-size:170px;justify-content:center;align-items:center;color:var(--kd-color-text-secondary);text-align:center;}
+#usageMgmtView .um-preview-ranges{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+#usageMgmtView .um-preview-ranges label{display:inline-flex;gap:4px;align-items:center;}
+#usageMgmtView #umScopeDialog{width:min(640px,calc(100vw - 32px));}
+#usageMgmtView .um-scope-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-block-size:0;min-inline-size:0;}
+#usageMgmtView .um-scope-col{border:1px solid var(--kd-color-line-light);border-radius:var(--kd-border-radius-large);padding:8px;min-block-size:220px;min-inline-size:0;display:flex;flex-direction:column;gap:8px;}
+#usageMgmtView .um-scope-selected{display:grid;gap:8px;max-block-size:260px;overflow:auto;}
+#usageMgmtView .um-scope-picked{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+#usageMgmtView .um-scope-group{margin:4px 0;color:var(--kd-color-text-tertiary);font-size:var(--kd-font-size-small);padding-inline:6px;}
+#usageMgmtView .um-scope-col .pm-search{width:100%;min-inline-size:0;}
+#usageMgmtView .um-select-placeholder{cursor:pointer;}
+#usageMgmtView .um-preview-table-grid{display:grid;gap:12px;}
+#usageMgmtView .um-preview-rule{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--kd-color-line-light);border-radius:var(--kd-border-radius-large);}
+#usageMgmtView .um-preview-info{display:grid;gap:4px;}
+#usageMgmtView .um-preview-info strong{font-size:var(--kd-font-size-base);}
+#usageMgmtView .um-drawer .kd-modal-header{flex:none;}
+#usageMgmtView .um-drawer .kd-modal-title{margin:0;}
+#usageMgmtView .um-drawer .kd-modal-close{width:24px;height:24px;min-width:24px;}
+@media(max-width:650px){#usageMgmtView .um-scope-cols{grid-template-columns:1fr;}#usageMgmtView .um-scope-col{min-block-size:120px;}}
+
+/* Preserve readable card widths even on ultrawide monitors. */
+#usageMgmtView .um-entries{max-inline-size:1000px;}
+#usageMgmtView .um-limit-cards,#usageMgmtView .um-all-product{max-inline-size:1504px;}
+
+#usageMgmtView .um-rule-pane{max-inline-size:1504px;}
+#usageMgmtView .um-rule-table .kd-table-cell:nth-last-child(2){white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums;}
+#usageMgmtView .um-row-actions .kd-button:not(.kd-button-danger){color:var(--kd-color-text-public);}
+
+#usageMgmtView .um-main:has(#umPrefTable),#usageMgmtView .um-main:has(#umModelTable){max-inline-size:1504px;}
+#usageMgmtView :is(.um-pref-table,.um-model-table) .kd-table-cell:nth-last-child(2){white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums;}
+/* Keep model search and range selector together when the content rail can fit them. */
+#usageMgmtView .um-main:has(#umModelTable) .um-tools{align-items:flex-start;}
+#usageMgmtView .um-main:has(#umModelTable) .um-tools-start{inline-size:min(100%,404px);flex:none;}
+#usageMgmtView .um-main:has(#umModelTable) .um-tools-end{flex:none;margin-inline-start:auto;}
+#usageMgmtView .um-main:has(#umModelTable) [data-um-model-filter]{max-inline-size:154px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+@media(max-width:720px){#usageMgmtView .um-main:has(#umModelTable) .um-tools-end{margin-inline-start:0;}}
+/* PLATFORM usage-mgmt CSS END */
+/* PLATFORM token-plan CSS START */
+/* TokenPlan: page-scoped KD27 controls. */
+#tokenPlanView{flex:1 1 0;min-inline-size:0;min-block-size:0;gap:16px}
+#contentPanel:has(>#tokenPlanView:not([hidden])){overflow:hidden}
+#tokenPlanView .tp-head{flex:none;min-width:0;display:grid;gap:12px}
+#tokenPlanView .tp-title-row{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+#tokenPlanView .tp-title-row h1{margin:0}
+#tokenPlanView .tp-main{flex:1 1 0;min-height:0;min-width:0;overflow:auto;display:flex;flex-direction:column;gap:16px;overscroll-behavior:contain;scrollbar-gutter:stable}
+#tokenPlanView .tp-tools,#tokenPlanView .tp-toolbar,#tokenPlanView .tp-list-top{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;min-width:0}
+#tokenPlanView .tp-tools-start,#tokenPlanView .tp-tools-end{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+#tokenPlanView .tp-tools-end{margin-inline-start:auto}
+#tokenPlanView .tp-tools .pm-search{inline-size:min(100%,260px);min-inline-size:0}
+#tokenPlanView .tp-select{inline-size:144px;max-width:100%}
+#tokenPlanView .tp-log-model{inline-size:220px}
+#tokenPlanView .tp-count,#tokenPlanView .tp-note{color:var(--kd-color-text-secondary);font-size:var(--kd-font-size-small);margin:0}
+#tokenPlanView .tp-list-top h2,#tokenPlanView h2.aihub-card-title{margin:0}
+#tokenPlanView .tp-table-scroll{min-width:0;overflow:auto;overscroll-behavior:contain}
+#tokenPlanView .tp-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}
+#tokenPlanView .tp-table .kd-table-header-tr{background:transparent}
+#tokenPlanView .tp-table .kd-table-header-th{background:var(--kd-color-fill-light);color:var(--kd-color-text-secondary);padding-inline:12px;white-space:nowrap}
+#tokenPlanView .tp-table .kd-table-header-th:first-child{border-radius:var(--kd-border-radius-large) 0 0 var(--kd-border-radius-large)}
+#tokenPlanView .tp-table .kd-table-header-th:last-child{border-radius:0 var(--kd-border-radius-large) var(--kd-border-radius-large) 0}
+#tokenPlanView .tp-table .kd-table-cell{padding:8px 12px;min-height:44px;vertical-align:middle;overflow-wrap:anywhere;line-height:20px}
+#tokenPlanView .tp-table .kd-table-row:is(:last-child,:hover,:has(+.kd-table-row:hover))>.kd-table-cell{border-block-end-color:transparent}
+#tokenPlanView .tp-table .kd-table-header::after{content:"";display:table-row;block-size:4px}
+#tokenPlanView .tp-table .kd-table-cell:last-child .kd-button{padding-inline:0}
+#tokenPlanView .tp-table .kd-table-cell .kd-switch{min-width:30px}
+#tokenPlanView .tp-table .kd-switch.is-disabled{cursor:not-allowed;pointer-events:auto}
+#tokenPlanView .tp-table .kd-switch-original:disabled{cursor:not-allowed}
+#tokenPlanView .tp-progress-label{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tokenPlanView .tp-progress-label span:last-child{color:var(--kd-color-text-secondary)}
+#tokenPlanView .tp-progress .kd-progress{margin-top:4px;min-width:100%}
+#tokenPlanView .tp-footer{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex:none;flex-wrap:wrap}
+#tokenPlanView .tp-footer .pa-select{width:112px;min-width:0}
+#tokenPlanView .tp-footer .kd-select-dropdown{top:auto;bottom:calc(100% + 4px)}
+#tokenPlanView .tp-empty{display:flex;flex:1 0 220px;justify-content:center;align-items:center;padding:16px;min-width:0}
+#tokenPlanView .tp-list-empty{flex:1 0 220px}
+#tokenPlanView .tp-detail-head{display:grid;gap:12px;align-items:center}
+#tokenPlanView .tp-detail-title{display:flex;gap:8px;align-items:center;min-width:0}
+#tokenPlanView .tp-detail-title h1{min-width:0;overflow-wrap:anywhere}
+#tokenPlanView .tp-back{width:32px;height:32px;min-width:32px;padding:0}
+#tokenPlanView .tp-back svg{width:16px;height:16px}
+#tokenPlanView .tp-meta{display:flex;gap:8px 24px;align-items:center;flex-wrap:wrap;color:var(--kd-color-text-secondary);font-size:var(--kd-font-size-sub-base);padding-inline-start:40px}
+#tokenPlanView .tp-meta strong{font-weight:400;color:var(--kd-color-text-primary)}
+#tokenPlanView .tp-desc{padding-inline-start:40px}
+#tokenPlanView .tp-tabs .kd-tabs-nav-list{gap:16px;flex-wrap:wrap}
+#tokenPlanView .tp-tabs [data-tp-label]::after{content:attr(data-tp-label);display:block;visibility:hidden;block-size:0;overflow:hidden;font-weight:var(--kd-font-weight-bold)}
+#tokenPlanView .tp-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#tokenPlanView .tp-kpis .aihub-kpi-card{min-width:0}
+#tokenPlanView .tp-kpis .aihub-kpi-main{flex-wrap:wrap}
+#tokenPlanView .tp-kpis .aihub-kpi-value{font-size:var(--kd-font-size-extra-large);overflow-wrap:anywhere}
+#tokenPlanView .tp-pair{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+#tokenPlanView .tp-chart-card{min-width:0;display:grid;gap:12px;align-content:start}
+#tokenPlanView .tp-chart{display:block;width:100%;height:auto;min-height:184px;max-height:280px;font-size:11px;color:var(--kd-color-text-secondary)}
+#tokenPlanView .tp-legend{display:flex;gap:4px 12px;flex-wrap:wrap;justify-content:center;align-items:center}
+#tokenPlanView .tp-legend button{padding-inline:4px;min-width:0;max-width:100%}
+#tokenPlanView .tp-legend button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+#tokenPlanView .tp-legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:4px;background:var(--tp-color)}
+#tokenPlanView .tp-chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#tokenPlanView .tp-dates{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#tokenPlanView .tp-dates .kd-input{width:144px}
+#tokenPlanView .tp-dates input{width:100%;min-width:0}
+#tokenPlanView .tp-dates input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.65}
+#tokenPlanView .tp-subtitle{font-size:var(--kd-font-size-sub-base);font-weight:600;margin:0}
+#tokenPlanView .tp-guide[aria-disabled=true]{color:var(--kd-color-text-tertiary);cursor:not-allowed}
+#tokenPlanView .tp-access{display:grid;gap:12px;align-content:start}
+#tokenPlanView .tp-access p{display:flex;gap:16px;align-items:center;margin:0}
+#tokenPlanView .tp-table .tp-admin-avatar{display:flex;align-items:center;gap:8px}
+#tokenPlanView .tp-key-cell{font-family:monospace;white-space:nowrap}
+#tokenPlanView .tp-segments{max-width:100%}
+#tpDialog{position:fixed;inset:0;margin:auto;padding:0;border:0;background:var(--kd-color-background-bottom,#fff);color:var(--kd-color-text-primary);width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:var(--kd-border-radius-extra-large);box-shadow:var(--kd-box-shadow-large);overflow:hidden}
+#tpDialog[open]{display:flex;flex-direction:column}
+#tpDialog::backdrop{background:rgba(0,0,0,.4)}
+#tpDialog .kd-modal-header,#tpDialog .kd-modal-footer{flex:none}
+#tpDialog .kd-modal-title{margin:0}
+#tpDialog .kd-modal-close{width:24px;height:24px;min-width:24px;padding:0}
+#tpDialog .kd-modal-close svg{width:16px;height:16px}
+#tpDialog .tp-modal-body{display:grid;gap:12px;min-height:0;overflow:auto;padding:8px 16px}
+#tpDialog .tp-field{display:grid;gap:6px}
+#tpDialog .tp-field .kd-input,#tpDialog .tp-field .kd-textarea{width:100%;min-width:0}
+#tpDialog .tp-required,#tpDialog .tp-error{color:var(--kd-color-text-error)}
+#tpDialog .tp-note{font-size:var(--kd-font-size-small);color:var(--kd-color-text-secondary);margin:0}
+#tpDialog .tp-radio-set{display:flex;flex-wrap:wrap;gap:8px 16px}
+#tpDialog .kd-radio-original{position:absolute;inset:0;width:14px;height:14px;opacity:0;margin:0}
+#tpDialog .kd-radio-input:has(input:focus-visible) .kd-radio-inner{outline:2px solid var(--kd-color-line-public);outline-offset:2px}
+#tpDialog .tp-project-owner{display:flex;flex-wrap:wrap;gap:4px;border-radius:var(--kd-border-radius-large);padding:10px 12px;background:var(--kd-color-fill-light)}
+#tpDialog .tp-key-preview{font:13px/20px monospace;overflow-wrap:anywhere;color:var(--kd-color-text-secondary);background:var(--kd-color-fill-light);padding:12px;border-radius:var(--kd-border-radius-large)}
+@media(max-width:1140px){#tokenPlanView .tp-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}#tokenPlanView .tp-pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){#tokenPlanView .tp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#tokenPlanView .tp-tools-end{margin-inline-start:0}#tokenPlanView .tp-meta,#tokenPlanView .tp-desc{padding-inline-start:0}}
+
+#tokenPlanView .tp-tools>.tp-tools-start{flex:none;inline-size:min(100%,412px);}
+#tokenPlanView .tp-tools:has(#tpLogModel)>.tp-tools-start{inline-size:min(100%,720px);}
+#tokenPlanView .tp-tools-start .pm-search,#tokenPlanView .tp-tools-start .pa-select{flex:none;}
+#tokenPlanView .tp-footer .kd-pagination{width:auto;flex:0 0 auto;min-width:0}
+#tokenPlanView .tp-table [data-tp-open]{color:var(--kd-color-text-public)}
+#tokenPlanView [hidden],#tpDialog [hidden]{display:none!important}
+#tpKeyForm{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#tpDialog .tp-modal-body{flex:1 1 auto}
+#tokenPlanView .tp-log-model>.tp-select{width:100%}
+#tokenPlanView .tp-chart{max-height:none}
+
+#tokenPlanView .tp-list-empty{display:flex;min-height:0;}
+#tokenPlanView .tp-list-empty>.tp-empty{min-width:0;width:100%;}
+/* PLATFORM token-plan CSS END */
+/* PLATFORM quota-detail CSS START */
+/* Quota detail — one verified business tab, enterprise limit and other quota cards. */
+#quotaDetailView{flex:1 1 0;min-inline-size:0;min-block-size:0;gap:var(--kd-spacing-lg);}
+#contentPanel:has(>#quotaDetailView:not([hidden])){overflow:auto;}
+#quotaDetailView .qd-head{display:flex;align-items:center;justify-content:space-between;flex:none;gap:var(--kd-spacing-md);flex-wrap:wrap;}
+#quotaDetailView .qd-stack{display:flex;flex-direction:column;gap:var(--kd-spacing-md);min-inline-size:0;}
+#quotaDetailView .qd-card{gap:var(--kd-spacing-md);min-inline-size:0;padding:var(--kd-spacing-lg);}
+#quotaDetailView .qd-card-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--kd-spacing-sm) var(--kd-spacing-md);min-inline-size:0;}
+#quotaDetailView .qd-card-title-group{display:flex;gap:var(--kd-spacing-sm);align-items:center;flex-wrap:wrap;min-width:0;}
+#quotaDetailView .qd-card-title-group .kd-tag{max-inline-size:100%;}
+#quotaDetailView .qd-card-tools{display:flex;align-items:center;gap:var(--kd-spacing-md);flex-wrap:wrap;margin-inline-start:auto;min-width:0;}
+#quotaDetailView .qd-card-tools .kd-button{white-space:nowrap;}
+#quotaDetailView .qd-meta{color:var(--kd-color-text-secondary);font-size:var(--kd-font-size-small);line-height:var(--kd-font-line-height-small);}
+#quotaDetailView .qd-usage{display:flex;flex-direction:column;gap:var(--kd-spacing-xs);align-items:flex-start;}
+#quotaDetailView .qd-value{display:flex;align-items:baseline;gap:var(--kd-spacing-xs);font-variant-numeric:tabular-nums;}
+#quotaDetailView .qd-value strong{font-size:var(--kd-font-size-xx-large);line-height:var(--kd-font-line-height-xx-large);font-weight:var(--kd-font-weight-bold);}
+#quotaDetailView .qd-value span{color:var(--kd-color-text-secondary);font-size:var(--kd-font-size-sub-base);}
+#quotaDetailView .qd-enterprise{min-block-size:120px;}
+#quotaDetailView #qdEnterpriseDetails{border-block-start:1px solid var(--kd-color-line-light);padding-block-start:var(--kd-spacing-md);}
+#quotaDetailView #qdEnterpriseDetails[hidden]{display:none;}
+#quotaDetailView .qd-limit-row{display:flex;align-items:center;justify-content:space-between;gap:var(--kd-spacing-md);flex-wrap:wrap;min-inline-size:0;}
+#quotaDetailView .qd-limit-title{font-weight:var(--kd-font-weight-bold);}
+#quotaDetailView .qd-limit-data{display:flex;align-items:center;gap:var(--kd-spacing-md);flex-wrap:wrap;font-variant-numeric:tabular-nums;}
+#quotaDetailView .qd-limit-data strong{font-weight:var(--kd-font-weight-bold);color:var(--kd-color-text-primary);}
+#quotaDetailView [data-qd-expand]{color:var(--kd-color-text-public);}
+#quotaDetailView .qd-muted{color:var(--kd-color-text-secondary);}
+#quotaDetailView .qd-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--kd-spacing-md);min-inline-size:0;}
+#quotaDetailView .qd-pair-card{min-block-size:108px;}
+#quotaDetailView .qd-pair-empty{display:flex;align-items:center;justify-content:center;flex:1;min-block-size:36px;color:var(--kd-color-text-secondary);font-size:var(--kd-font-size-sub-base);text-align:center;}
+#quotaDetailView .qd-detail-card{min-block-size:236px;}
+#quotaDetailView .qd-viewport{display:flex;flex-direction:column;min-block-size:0;min-inline-size:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;}
+#quotaDetailView .qd-viewport .kd-table{flex:none;min-inline-size:0;}
+#quotaDetailView .qd-table{inline-size:100%;min-inline-size:var(--qd-table-min,620px);border-collapse:separate;border-spacing:0;table-layout:fixed;}
+#quotaDetailView .qd-table .kd-table-header-tr{background:transparent;}
+#quotaDetailView .qd-table .kd-table-header-th{background:var(--kd-color-fill-light);color:var(--kd-color-text-secondary);}
+#quotaDetailView .qd-table .kd-table-header-th:first-child{border-start-start-radius:var(--kd-border-radius-large);border-end-start-radius:var(--kd-border-radius-large);}
+#quotaDetailView .qd-table .kd-table-header-th:last-child{border-start-end-radius:var(--kd-border-radius-large);border-end-end-radius:var(--kd-border-radius-large);}
+#quotaDetailView .qd-table :is(th,td){padding-inline:var(--kd-spacing-md);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#quotaDetailView .qd-table td{padding-block:8px;block-size:44px;vertical-align:middle;}
+#quotaDetailView .qd-table .kd-table-row:is(:last-child,:hover,:has(+.kd-table-row:hover))>.kd-table-cell{border-block-end-color:transparent;}
+#quotaDetailView .qd-empty{display:flex;flex-direction:column;position:sticky;inset-inline-start:0;min-block-size:154px;align-items:center;justify-content:center;width:100%;box-sizing:border-box;gap:var(--kd-spacing-sm);padding:var(--kd-spacing-md) var(--kd-spacing-sm);text-align:center;}
+#quotaDetailView .qd-empty .kd-empty-image{inline-size:72px;block-size:72px;}
+#quotaDetailView .qd-empty .kd-empty-description{margin:0;color:var(--kd-color-text-secondary);font-size:var(--kd-font-size-sub-base);}
+@media(max-width:900px){#quotaDetailView .qd-card-tools{margin-inline-start:0;}}
+@media(max-width:760px){#quotaDetailView .qd-pairs{grid-template-columns:minmax(0,1fr);}#quotaDetailView .qd-card-tools{justify-content:flex-start;}}
+/* PLATFORM quota-detail CSS END */
   </style>
 </head>
 <body>
@@ -11173,6 +11559,15 @@ _Column</desc><style>
 <!-- PLATFORM llm-sec HTML START -->
 <section class="aihub-view" id="llmSecView" hidden aria-labelledby="llmSecTitle"></section>
 <!-- PLATFORM llm-sec HTML END -->
+<!-- PLATFORM usage-mgmt HTML START -->
+<section class="aihub-view" id="usageMgmtView" aria-labelledby="usageMgmtTitle" hidden></section>
+<!-- PLATFORM usage-mgmt HTML END -->
+<!-- PLATFORM token-plan HTML START -->
+<section class="aihub-view" id="tokenPlanView" hidden aria-labelledby="tokenPlanTitle"></section>
+<!-- PLATFORM token-plan HTML END -->
+<!-- PLATFORM quota-detail HTML START -->
+<section class="aihub-view" id="quotaDetailView" aria-labelledby="qdTitle" hidden></section>
+<!-- PLATFORM quota-detail HTML END -->
 <section class="aihub-view" id="authMgmtView" aria-labelledby="authMgmtTitle" hidden></section>
 <section class="aihub-view" id="projAlertView" aria-labelledby="projAlertTitle" hidden></section>
 <section class="aihub-view" id="projParamsView" aria-labelledby="projParamsTitle" hidden></section>
@@ -17035,7 +17430,756 @@ const tkRoot=pa("ticketView");
   secRoot.addEventListener("keydown",e=>{const tab=e.target.closest("[data-sec-tab]");if(!tab||!["ArrowRight","ArrowLeft","Home","End"].includes(e.key))return;e.preventDefault();const id=e.key==="Home"?"summary":e.key==="End"?"logs":tab.dataset.secTab==="summary"?"logs":"summary";secRoot.querySelector("#secTab-"+id)?.click();});
   if(typeof ResizeObserver==="function")new ResizeObserver(()=>requestAnimationFrame(secPaint)).observe(secRoot);
 /* PLATFORM llm-sec JS END */
-  const platformPages = [{route:'admin-perm',root:admRoot,render:admRender},{route:'ticket',root:tkRoot,render:tkRender},{route:'llm-sec',root:secRoot,render:secRender}];
+/* PLATFORM usage-mgmt JS START */
+// Usage management: self-contained UI, all state and fixture edits remain local in memory.
+const umRoot=pa("usageMgmtView");
+const umProducts=[
+{id:"all",name:"全产品",amount:null,period:"day",rules:[]},
+{id:"doc",name:"文档助手",amount:6000,period:"day",rules:[]},
+{id:"knowledge",name:"知识检索",amount:null,period:"day",rules:[]},
+{id:"answer",name:"智能问答",amount:null,period:"day",rules:[]},
+{id:"collaboration",name:"协同办公",amount:null,period:"day",rules:[]},
+{id:"content",name:"内容生成",amount:null,period:"day",rules:[]}];
+const umTabs=[["limit","限额管理"],["preference","模型偏好"],["alert","用量预警"]];
+const umState={route:"usage-mgmt",tab:"limit",draft:null,modal:""};
+const umE=pmE;
+const umBtn=(label,attr="",tone="kd-button-light",size="m")=>'<button type="button" class="kd-button kd-button-'+size+' '+tone+'" '+attr+'>'+label+'</button>';
+const umArrow=()=>document.querySelector("#detailBackOverviewBtn .aihub-back-arrow").outerHTML;
+const umHead=(title,back,actions="")=>'<header class="um-head"><div class="um-secondary-title">'+(back?umBtn('<span class="kd-button-icon-content" aria-hidden="true">'+umArrow()+'</span>','data-um-back="'+back+'" aria-label="返回用量管理" data-kd-hover-label="返回用量管理"','kd-button-light kd-button-icon','m'):"")+'<h1 class="aihub-page-title" id="usageMgmtTitle" tabindex="-1">'+umE(title)+'</h1></div>'+(actions?'<div class="um-actions">'+actions+'</div>':"")+'</header>';
+const umEntry=(id,title,note)=>'<button type="button" class="um-entry" data-um-open="'+id+'"><span><span class="um-entry-title">'+umE(title)+'</span><span class="um-entry-note">'+umE(note)+'</span></span><span class="um-entry-arrow" aria-hidden="true">'+umArrow()+'</span></button>';
+const umTabMarkup=()=>'<div class="kd-tabs kd-tabs-middle um-tabs"><div class="kd-tabs-nav-list" role="tablist" aria-label="AI 额度用量设置">'+umTabs.map(([id,title])=>'<button type="button" class="kd-tabs-tab-bar'+(umState.tab===id?' kd-tabs-tab-bar-active':'')+'" id="um-tab-'+id+'" data-um-tab="'+id+'" role="tab" aria-selected="'+(umState.tab===id)+'" aria-controls="umPane" tabindex="'+(umState.tab===id?0:-1)+'"><span class="kd-tabs-tab-bar-label">'+title+'</span><span class="kd-tabs-tab-bar-ink"></span></button>').join("")+'</div></div>';
+const umLimitsNotice="全产品额度为所有产品合计可用的额度；若用户产品额度未达到上限，全产品已达上限，将无法继续使用 AI 额度。";
+const umLimitCard=(p,all=false)=>'<article class="um-limit-card'+(all?' um-all-product':'')+'"><h3 class="um-limit-title">'+umE(p.name)+'</h3><div class="um-limit-metric"><span class="um-limit-label">每人额度</span><strong class="um-limit-value">'+(p.amount==null?'不限额':umE(String(p.amount))+'<span class="um-limit-unit">智点/'+(p.period==="day"?"日":p.period==="month"?"月":"周")+'</span>')+'</strong></div><div class="um-limit-footer"><span>'+p.rules.length+' 条自定义规则</span>'+umBtn("配置",'data-um-config="'+p.id+'"','kd-button-secondary')+'</div></article>';
+function umHome(){
+ umRoot.innerHTML=umHead("用量管理","")+'<div class="um-entries">'+umEntry("ai","AI 额度用量","管理企业付费 AI 额度使用上限与规则")+umEntry("models","自定义模型用量","管理企业上架的自定义模型用量和使用规则")+'</div><dialog class="um-modal" id="umDialog" aria-labelledby="umDialogTitle"></dialog>';
+}
+function umLimit(){
+ return '<div class="um-preview-head"><div>'+pmNotice(umLimitsNotice).replace(/pm-notice-svg1/g,"um-notice-svg1")+'</div>'+umBtn("额度预览","data-um-preview","kd-button-secondary","l")+'</div><section><h2 class="um-section-title">全产品限额</h2>'+umLimitCard(umProducts[0],true)+'</section><section><h2 class="um-section-title">分产品限额</h2><div class="um-limit-cards">'+umProducts.slice(1).map(p=>umLimitCard(p)).join("")+'</div></section>';
+}
+const umMembers=[
+ {id:"u01",name:"林若溪",detail:"产品体验部"},
+ {id:"u02",name:"顾言川",detail:"工程研发部"},
+ {id:"u03",name:"许明远",detail:"平台服务部"},
+ {id:"u04",name:"丁佳宁",detail:"业务运营部"},
+ {id:"u05",name:"陈予安",detail:"产品体验部"},
+ {id:"u06",name:"夏知衡",detail:"工程研发部"},
+ {id:"u07",name:"陆清和",detail:"平台服务部"},
+ {id:"u08",name:"沈星澜",detail:"产品体验部"},
+ {id:"u09",name:"周予晨",detail:"业务运营部"},
+ {id:"u10",name:"温书言",detail:"工程研发部"},
+ {id:"u11",name:"唐昕然",detail:"平台服务部"},
+ {id:"u12",name:"罗景宁",detail:"产品体验部"},
+ {id:"u13",name:"宋以安",detail:"业务运营部"},
+ {id:"u14",name:"方思远",detail:"工程研发部"}];
+const umGroups=[
+ {id:"g01",name:"研发协作组",detail:"用户组"},
+ {id:"g02",name:"智能办公组",detail:"用户组"},
+ {id:"g03",name:"项目运营组",detail:"用户组"}];
+const umDepartments=[
+ {id:"d01",name:"产品体验部",detail:"部门"},
+ {id:"d02",name:"工程研发部",detail:"部门"},
+ {id:"d03",name:"平台服务部",detail:"部门"},
+ {id:"d04",name:"业务运营部",detail:"部门"}];
+const umPeopleById=Object.fromEntries([...umMembers,...umGroups,...umDepartments].map(x=>[x.id,x]));
+const umTypes=[["limit","限额使用"],["unlimited","不限额"],["deny","不可消耗额度"]];
+// Fictional configured member rules for the one quota-limited product.
+const umInitialRuleScopes=["u01","u02","u03","u04","u05","u06","u07","u08","u09","u10","u11","u12","u13","u14","g01","d02"];
+const umInitialRuleAmounts=[20000,16000,12000,8000,10000,6000,15000,9000,5000,18000,8000,7000,12000,4000,15000,100000];
+const umInitialRuleNotes=["文档能力验证","研发联调","业务配置","项目支持","专项评测","日常测试","功能验收","版本验证","运营需求","模型对比","问题排查","例行巡检","体验调研","短期验证","协作研发","部门用量管理"];
+umProducts[1].rules=umInitialRuleScopes.map((scope,i)=>({id:"QR-"+String(i+1).padStart(4,"0"),kind:"member",scope:[scope],type:i===5?"unlimited":i===13?"deny":"limit",period:i%5===4?"month":"day",amount:i===5||i===13?null:umInitialRuleAmounts[i],note:umInitialRuleNotes[i],creator:["林若溪","顾言川","许明远","丁佳宁"][i%4],modified:"2026-12-"+String(19+Math.floor(i/4)).padStart(2,"0")+" "+String(9+i%8).padStart(2,"0")+":"+String((i*7+12)%60).padStart(2,"0")}));
+
+const umPeriods=[["day","日"],["month","月"]];
+const umScopeText="限额判断时，成员优先于用户组优先于部门设置形式生效，同层级中不限额优先生效，否则取限额中最小值（不允许消耗视为限额值为 0）。";
+const umTypeLabel=type=>umTypes.find(x=>x[0]===type)?.[1]||"不限额";
+const umPeriodLabel=period=>umPeriods.find(x=>x[0]===period)?.[1]||"—";
+const umField=(label,control,required=false,note="")=>'<div class="um-field"><label>'+umE(label)+(required?'<span class="kd-form-required-mark" aria-hidden="true">*</span>':"")+'</label>'+control+(note?'<p class="um-note">'+umE(note)+'</p>':"")+'</div>';
+const umNum=(id,value)=>'<div class="kd-input-number kd-input-number-md is-no-controls"><div class="kd-input-number-wrapper"><input id="'+id+'" class="kd-input-number-input" type="number" min="0" step="1" value="'+umE(value??"")+'" placeholder="请输入额度"></div></div>';
+const umText=(id,value,placeholder)=>'<div class="kd-input kd-input-medium"><div class="kd-input-wrap"><input class="kd-input-inner" id="'+id+'" type="text" value="'+umE(value||"")+'" placeholder="'+umE(placeholder||"")+'"></div></div>';
+const umTextarea=(id,value,placeholder)=>'<div class="kd-textarea" style="width:100%"><textarea class="kd-textarea-inner" id="'+id+'" rows="2" placeholder="'+umE(placeholder||"")+'">'+umE(value||"")+'</textarea></div>';
+const umModalHead=title=>'<div class="kd-modal-header"><h2 class="kd-modal-title" id="umDialogTitle">'+umE(title)+'</h2><button class="kd-modal-close kd-button kd-button-light kd-button-s kd-button-icon" type="button" data-um-close aria-label="关闭"><span class="kd-button-icon-content" aria-hidden="true">'+amCloseIcon+'</span></button></div>';
+const umModalFooter=(ok="确定",okAttr="data-um-confirm")=>'<div class="kd-modal-footer"><div class="kd-modal-footer-right">'+umBtn("取消","data-um-close","kd-button-secondary")+umBtn(ok,okAttr,"kd-button-primary")+'</div></div>';
+const umEmpty=(message="暂无数据",icon=true)=>'<div class="kd-empty um-empty" role="status">'+(icon?'<div class="kd-empty-image" aria-hidden="true">'+(document.querySelector('.kd-empty-image [data-kdicon="blank_contents_empty"]')?.outerHTML||"")+'</div>':"")+'<p class="kd-empty-description">'+umE(message)+'</p></div>';
+const umCheck=(name,attr,checked=false,disabled=false)=>'<label class="kd-checkbox'+(disabled?' is-disabled':'')+'"><span class="kd-checkbox-input'+(checked?' is-checked':'')+(disabled?' is-disabled':'')+'"><span class="kd-checkbox-inner"></span><input type="checkbox" class="kd-checkbox-original" aria-label="'+umE(name)+'" '+attr+(checked?' checked':'')+(disabled?' disabled':'')+'></span></label>';
+const umTable=(headers,rows,widths,caption,cls="")=>{
+ let html=pmTable(headers,rows,caption).replace('class="kd-table aihub-flat-table pm-table"','class="kd-table aihub-flat-table um-table '+cls+'"').replace('<thead class="kd-table-header">',widths?'<colgroup>'+widths.map(w=>'<col'+(w?' style="width:'+w+'"':'')+'>').join("")+'</colgroup><thead class="kd-table-header">':'<thead class="kd-table-header">');
+ if(!rows.length)html=html.replace(/<tr>\s*<td[^>]*class="[^"]*pm-empty[^"]*"[^>]*>[\s\S]*?<\/td>\s*<\/tr>/,"");
+ return html+(rows.length?"":umEmpty());
+};
+const umRuleTabs=[["member","成员"],["org","组织"]];
+Object.assign(umState,{ruleTab:"member",query:"",page:1,selected:new Set(),editDefault:null,ruleDraft:null,preview:null,product:"all",scopePick:null,ruleSeq:16});
+function umCurrentProduct(){return umProducts.find(p=>p.id===umState.product)||umProducts[0];}
+function umSetChecked(input){
+ const holder=input.closest(".kd-checkbox-input");if(holder){holder.classList.toggle("is-checked",input.checked);holder.classList.toggle("is-indeterminate",input.indeterminate);}
+}
+function umRulesTabs(){
+ return '<div class="kd-segmented-controller kd-segmented-controller--filled" role="tablist" aria-label="自定义规则范围">'+umRuleTabs.map(([id,label])=>'<div class="kd-segmented-item">'+umBtn(label,'data-um-rule-tab="'+id+'" role="tab" aria-selected="'+(id===umState.ruleTab)+'"','kd-button-light'+(id===umState.ruleTab?' is-active':''))+'</div>').join("")+'</div>';
+}
+function umRuleSearchRows(p){
+ const q=umState.query.trim().toLowerCase();
+ return p.rules.filter(r=>r.kind===umState.ruleTab&&(!q||r.scope.some(id=>umPeopleById[id]?.name.toLowerCase().includes(q))));
+}
+function umRuleTable(p){
+ const records=umRuleSearchRows(p),pageCount=Math.max(1,Math.ceil(records.length/10));
+ umState.page=Math.min(pageCount,umState.page);
+ const visible=records.slice((umState.page-1)*10,umState.page*10);
+ const selected=visible.length>0&&visible.every(r=>umState.selected.has(r.id));
+ const cols=[["check",'<div class="um-check-cell">'+umCheck("选择全部规则","data-um-check-all",selected,visible.length===0)+'</div>'],["id","规则编号"],["product","产品"],["scope","适用范围"],["amount",umState.ruleTab==="member"?"每人额度":"总额"],["period","额度周期"],["note","备注"],["creator","创建人"],["date","最近修改时间"],["op","操作"]];
+ const rows=visible.map(r=>[
+ '<div class="um-check-cell">'+umCheck("选择规则 "+r.id,'data-um-check-rule="'+r.id+'"',umState.selected.has(r.id))+'</div>',umE(r.id),umE(p.name),
+ umE(r.scope.map(id=>umPeopleById[id]?.name||id).join("、")),r.type==="limit"?umE(String(r.amount))+" 智点":umTypeLabel(r.type),
+ r.type==="limit"?umPeriodLabel(r.period):"—",umE(r.note||"—"),umE(r.creator||"林若溪"),umE(r.modified),
+ '<div class="um-row-actions">'+umBtn("编辑",'data-um-edit-rule="'+r.id+'"')+umBtn("删除",'data-um-delete-rule="'+r.id+'"',"kd-button-light kd-button-danger")+'</div>']);
+ pa("umRuleList").innerHTML=umTable(cols,rows,["48px","104px","110px","160px","132px","88px","162px","96px","172px","128px"],"自定义规则","um-rule-table");
+ pa("umRulePager").innerHTML=records.length?pmPager(umState.page,pageCount,records.length,"um-rule-page"):"";pa("umRulePager").hidden=records.length===0;
+ const headCheck=pa("umRuleList").querySelector("[data-um-check-all]");
+ if(headCheck&&!selected&&!headCheck.disabled){headCheck.indeterminate=visible.some(r=>umState.selected.has(r.id));umSetChecked(headCheck);}
+}
+function umDefaultMarkup(p){
+ const edit=umState.editDefault,all=p.id==="all",type=p.amount==null?"unlimited":"limit";
+ const info=all?"全产品每人默认额度；适用于全部产品，分产品限额在此基础上进一步生效。":"本产品每人默认额度，仍受全产品限额约束。";
+ return '<section class="um-default-card" id="umDefault"><div class="um-default-head"><h2 class="um-default-title">'+umE(p.name)+(all?"":" ")+'默认规则'+pmTag("默认生效","success")+'</h2><div class="um-actions">'+(edit?umBtn("取消","data-um-cancel-default","kd-button-secondary")+umBtn("保存","data-um-save-default","kd-button-primary"):umBtn("编辑","data-um-edit-default","kd-button-secondary"))+'</div></div><p class="um-note">'+umE(info)+'</p>'+
+ (edit?'<div class="um-default-edit">'+umField("限额类型",amModalSelect("umDefaultType","限额类型",umTypes.slice(0,2),edit.type),true)+(edit.type==="limit"?umField("限额周期",amModalSelect("umDefaultPeriod","限额周期",umPeriods,edit.period),true)+umField("每人额度",umNum("umDefaultAmount",edit.amount)+'<p class="um-note">智点/'+umPeriodLabel(edit.period)+'</p>',true):"")+'</div><p id="umDefaultError" class="um-form-errors" role="alert" hidden></p>':
+ '<div class="um-default-values"><div><dt>每人额度</dt><dd><strong>'+(type==="unlimited"?"不限额":"限额使用 — 每人 "+umE(String(p.amount))+" 智点 / "+umPeriodLabel(p.period))+'</strong> <span class="um-note">'+(type==="unlimited"?"— 不限制成员消耗":"")+'</span></dd></div><div><dt>最近操作人</dt><dd>'+umE(p.operator||"系统")+'</dd></div></div>')+'</section>';
+}
+function umBindDefault(){
+ if(!umState.editDefault)return;
+ const d=umState.editDefault;
+ paBind("umDefaultType",value=>{d.type=value;umRefreshRuleDefaults();});
+ if(pa("umDefaultPeriod"))paBind("umDefaultPeriod",value=>{d.period=value;umRefreshRuleDefaults();});
+}
+function umRefreshRuleDefaults(){const p=umCurrentProduct();pa("umDefault").outerHTML=umDefaultMarkup(p);umBindDefault();}
+function umRulesPage(p){
+ umRoot.innerHTML=umHead(p.name+"规则设置","usage-mgmt/ai",umBtn("额度预览","data-um-preview","kd-button-secondary","l"))+'<div class="um-rule-pane">'+umDefaultMarkup(p)+'<section class="um-rules"><h2 class="um-section-title">自定义规则</h2><div class="um-tools"><div class="um-tools-start">'+umRulesTabs()+'</div></div><div class="um-tools"><div class="um-tools-start">'+pmSearch("umRuleSearch",umState.ruleTab==="member"?"搜索用户 / 用户组 / 部门":"搜索部门",umState.query)+'</div><div class="um-tools-end">'+umBtn("下载导入模板","data-um-template","kd-button-secondary","l")+umBtn("导入","data-um-import","kd-button-secondary","l")+umBtn('<span class="kd-button-prefix-icon" aria-hidden="true">'+palNewIcon+'</span><span class="kd-button-children">添加</span>',"data-um-add-rule","kd-button-primary","l")+'</div></div><div class="um-viewport" id="umRuleList"></div><div class="um-pager" id="umRulePager"></div></section></div><dialog class="um-modal" id="umDialog" aria-labelledby="umDialogTitle"></dialog><dialog class="um-modal um-modal-small" id="umScopeDialog" aria-labelledby="umScopeDialogTitle"></dialog>';
+ pmBindSearch("umRuleSearch",v=>{umState.query=v;umState.page=1;umState.selected.clear();umRuleTable(p);});
+ umBindDefault();umRuleTable(p);
+}
+function umOpenDialog(title,body,footer=umModalFooter(),width=""){
+ const d=pa("umDialog");d.className="um-modal"+(width?" um-modal-"+width:"");
+ d.innerHTML=umModalHead(title)+'<div class="um-modal-body">'+body+'</div>'+footer;
+ if(!d.open)d.showModal();
+}
+function umModalBind(id,callback){
+ const el=pa(id);if(!el)return;paBind(id,callback);
+ const trigger=pa(id+"Trigger"),adjust=()=>{const body=el.closest(".um-modal-body");if(body)el.classList.toggle("um-drop-up",body.getBoundingClientRect().bottom-trigger.getBoundingClientRect().bottom<Math.min(216,body.clientHeight/2));};
+ trigger.addEventListener("pointerdown",adjust);trigger.addEventListener("keydown",adjust);
+}
+function umReadRuleDraft(){
+ const d=umState.ruleDraft;
+ if(!d)return;
+ if(pa("umRuleAmount"))d.amount=pa("umRuleAmount").value;
+ if(pa("umRuleRemark"))d.note=pa("umRuleRemark").value;
+}
+function umRuleDraftBody(){
+ const d=umState.ruleDraft,member=d.kind==="member";
+ const scope='<div class="um-scope-trigger">'+umBtn(member?"选择成员 / 用户组 / 部门":"选择部门","data-um-choose-scope","kd-button-secondary")+'<div class="um-selected-scope">'+d.scope.map(id=>pmTag(umPeopleById[id]?.name||id)).join("")+'</div></div>';
+ return umField(member?"适用范围":"选择部门",scope,true,member?umScopeText:"组织内成员使用 AI 额度时，对应子父部门额度均会扣减；用户任一所属部门达到限额后不可用。")+
+ umField(member?"限额类型":"总额",amModalSelect("umRuleType","限额类型",umTypes,d.type),true)+
+ (d.type==="limit"?'<div class="um-form-inline">'+umField("限额周期",amModalSelect("umRulePeriod","限额周期",umPeriods,d.period),true)+umField(member?"每人额度":"总额",umNum("umRuleAmount",d.amount)+'<p class="um-note">智点/'+umPeriodLabel(d.period)+'</p>',true)+'</div>':"")+
+ umField("备注",umTextarea("umRuleRemark",d.note,"请输入备注"),false)+'<p class="um-form-errors" id="umRuleError" hidden role="alert"></p>';
+}
+function umOpenRule(existing=null){
+ umState.modal="rule";
+ umState.ruleDraft=existing?{...existing,scope:[...existing.scope]}:{id:"",kind:umState.ruleTab,scope:[],type:"limit",period:"month",amount:"",note:""};
+ umRefreshRule();
+}
+function umRefreshRule(){
+ const d=umState.ruleDraft;
+ umOpenDialog(d.id?(d.kind==="member"?"编辑成员额度":"编辑规则"):(d.kind==="member"?"添加成员额度":"添加规则"),umRuleDraftBody(),umModalFooter("确定","data-um-save-rule"));
+ umModalBind("umRuleType",v=>{umReadRuleDraft();d.type=v;umRefreshRule();});
+ umModalBind("umRulePeriod",v=>{umReadRuleDraft();d.period=v;umRefreshRule();});
+}
+function umScopeChoices(){const p=umState.scopePick;return p.tab==="member"?umMembers:p.tab==="group"?umGroups:umDepartments;}
+function umScopeRender(){
+ const p=umState.scopePick,d=pa("umScopeDialog");
+ const tabChoices=p.org?[["dept","部门"]]:[["member","成员"],["group","用户组"],["dept","部门"]];
+ const tabs=tabChoices.length>1?'<div class="kd-segmented-controller kd-segmented-controller--filled">'+tabChoices.map(([id,title])=>'<div class="kd-segmented-item">'+umBtn(title,'data-um-scope-tab="'+id+'"','kd-button-light'+(id===p.tab?' is-active':''))+'</div>').join("")+'</div>':"";
+ d.innerHTML='<div class="kd-modal-header"><h2 class="kd-modal-title" id="umScopeDialogTitle">选择'+(p.org?"部门":"适用范围")+'</h2><button type="button" class="kd-modal-close kd-button kd-button-light kd-button-s kd-button-icon" aria-label="关闭" data-um-close-scope><span class="kd-button-icon-content">'+amCloseIcon+'</span></button></div><div class="um-modal-body um-rule-selector">'+tabs+pmSearch("umScopeSearch","搜索"+(p.tab==="member"?"成员":p.tab==="group"?"用户组":"部门"),p.query)+'<div id="umScopeList" class="um-selector-list"></div><div class="um-note" id="umScopeCount"></div></div><div class="kd-modal-footer"><div class="kd-modal-footer-right">'+umBtn("取消","data-um-close-scope","kd-button-secondary")+umBtn("确定","data-um-apply-scope","kd-button-primary")+'</div></div>';
+ pmBindSearch("umScopeSearch",v=>{p.query=v;umScopeList();});umScopeList();
+ if(!d.open)d.showModal();
+}
+function umScopeList(){
+ const p=umState.scopePick,q=p.query.trim().toLowerCase();
+ const choice=(p.title==="选择接收人"?[{id:"system",name:"系统管理员",detail:"系统角色"},...umScopeChoices()]:umScopeChoices()).filter(x=>(x.name+x.detail).toLowerCase().includes(q));
+ pa("umScopeList").innerHTML=choice.length?choice.map(x=>'<label class="um-selector-row"><span class="kd-checkbox"><span class="kd-checkbox-input'+(p.selected.has(x.id)?' is-checked':'')+'"><span class="kd-checkbox-inner"></span><input type="checkbox" class="kd-checkbox-original" data-um-scope-check="'+x.id+'"'+(p.selected.has(x.id)?' checked':'')+'></span><span>'+umE(x.name)+'</span></span><span class="um-note">'+umE(x.detail)+'</span></label>').join(""):umEmpty("暂无匹配结果",false);
+ pa("umScopeCount").textContent="已选择 "+p.selected.size+" 项";
+}
+function umChooseScope(){
+ umReadRuleDraft();const d=umState.ruleDraft;
+ umState.scopePick={org:d.kind==="org",tab:d.kind==="org"?"dept":"member",query:"",selected:new Set(d.scope)};umScopeRender();
+}
+function umRuleError(message){const e=pa("umRuleError");if(e){e.hidden=false;e.textContent=message;}}
+function umSaveRule(){
+ umReadRuleDraft();const d=umState.ruleDraft,p=umCurrentProduct();
+ if(!d.scope.length){umRuleError("请选择适用范围。");return;}
+ if(d.type==="limit"&&(d.amount===""||!Number.isSafeInteger(Number(d.amount))||Number(d.amount)<=0)){umRuleError("请输入大于 0 的整数额度。");return;}
+ d.amount=d.type==="limit"?Number(d.amount):null;d.modified=new Date().toLocaleString("zh-CN",{hour12:false}) .split("/").join("-");d.creator=d.creator||"林若溪";
+ if(d.id){const i=p.rules.findIndex(r=>r.id===d.id);if(i>=0)p.rules[i]={...d};}
+ else{d.id="QR-"+String(++umState.ruleSeq).padStart(4,"0");p.rules.unshift({...d});}
+ pa("umDialog").close();umState.ruleDraft=null;umRuleTable(p);showToast("规则已保存");
+}
+// Model preference: first product only.
+const umLevels=["Max","Pro","Flash"];
+const umPref={defaultRule:{id:"default",auto:true,levels:[...umLevels],fallback:"Flash",scope:[],operator:"系统"},rules:[],query:[],page:1,selected:new Set(),seq:0,draft:null};
+
+// Fictional preference records cover the original page's 26-record / 20-per-page scenario.
+umPref.rules=Array.from({length:26},(_,i)=>{
+ const scope=i<14?[umMembers[i].id]:i<18?[umDepartments[i-14].id]:i<22?[umMembers[i-18].id,umMembers[(i-15)%14].id]:[umDepartments[(i-22)%4].id,umMembers[(i-20)%14].id];
+ const levels=[["Max","Pro","Flash"],["Pro","Flash"],["Flash"],["Max","Pro"],["Pro"]][i%5],auto=i%7!==6;
+ return {id:"MP-"+String(i+1).padStart(4,"0"),scope,auto,levels:[...levels],fallback:levels.includes("Flash")?"Flash":levels[0],operator:["林若溪","顾言川","许明远","沈星澜"][i%4],modified:"2026-12-"+String(16+Math.floor(i/4)).padStart(2,"0")+" "+String(9+i%8).padStart(2,"0")+":"+String((i*11+6)%60).padStart(2,"0")};
+});
+umPref.seq=26;
+const umTime=()=>new Date().toLocaleString("zh-CN",{hour12:false}).split("/").join("-");
+const umClose=()=>pa("umDialog")?.close();
+function umRadio(name,value,label,checked,disabled=false){
+ return '<label class="kd-radio'+(disabled?' is-disabled':'')+'"><span class="kd-radio-input'+(checked?' is-checked':'')+(disabled?' is-disabled':'')+'"><span class="kd-radio-inner"></span><input class="kd-radio-original" type="radio" name="'+name+'" value="'+value+'" data-um-radio="'+name+'"'+(checked?' checked':'')+(disabled?' disabled':'')+'></span><span class="kd-radio-label">'+umE(label)+'</span></label>';
+}
+const umSwitch=(key,checked,disabled=false)=>'<label class="kd-switch'+(checked?' is-checked':'')+(disabled?' is-disabled':'')+'" aria-label="开启 Auto"><span class="kd-switch-handle"></span><input class="kd-switch-original" type="checkbox" data-um-switch="'+key+'"'+(checked?' checked':'')+(disabled?' disabled':'')+'></label>';
+function umPrefPanel(){
+ const p=umPref.defaultRule;
+ return '<div>'+pmNotice("使用规则仅针对 "+umProducts[1].name+" 产品生效。").replace(/pm-notice-svg1/g,"um-preference-notice-svg1")+'</div><section class="um-default-card"><div class="um-default-head"><h2 class="um-default-title">默认规则（全员） '+pmTag("默认生效","success")+'</h2>'+umBtn("编辑","data-um-pref-default","kd-button-secondary")+'</div><div class="um-pref-rule">'+[["Auto",p.auto?"开启":"关闭"],["模型等级",p.levels.join(" / ")],["Auto 默认",p.auto?p.fallback:"—"],["最近操作人",p.operator]].map(([l,v])=>'<div><p class="um-note">'+l+'</p><strong>'+umE(v)+'</strong></div>').join("")+'</div></section><section class="um-rules"><h2 class="um-section-title">自定义规则</h2><div class="um-tools"><div class="um-tools-start">'+umBtn(umPref.query.length?umE(umPref.query.map(id=>umPeopleById[id]?.name).join("、")):"搜索用户 / 部门","data-um-pref-filter","kd-button-secondary","l")+(umPref.query.length?umBtn("清除","data-um-pref-clear"):"")+'</div><div class="um-tools-end">'+umBtn('<span class="kd-button-prefix-icon" aria-hidden="true">'+palNewIcon+'</span><span class="kd-button-children">添加</span>',"data-um-pref-add","kd-button-primary","l")+'</div></div><div id="umPrefTable" class="um-viewport"></div><div id="umPrefPager" class="um-pager"></div></section>';
+}
+function umPrefTable(){
+ if(!pa("umPrefTable"))return;
+ const records=umPref.rules.filter(r=>!umPref.query.length||r.scope.some(id=>umPref.query.includes(id))),max=Math.max(1,Math.ceil(records.length/20));
+ umPref.page=Math.min(max,umPref.page);const visible=records.slice((umPref.page-1)*20,umPref.page*20);
+ const all=visible.length>0&&visible.every(r=>umPref.selected.has(r.id));
+ const headers=[["check",'<div class="um-check-cell">'+umCheck("选择全部","data-um-pref-checkall",all,!visible.length)+'</div>'],["no","规则编号"],["scope","适用范围"],["auto","Auto 模式"],["levels","模型等级"],["fallback","Auto 默认"],["who","最近操作人"],["date","最近修改时间"],["op","操作"]];
+ const rows=visible.map(r=>['<div class="um-check-cell">'+umCheck("选择 "+r.id,'data-um-pref-check="'+r.id+'"',umPref.selected.has(r.id))+'</div>',r.id,umE(r.scope.map(id=>umPeopleById[id]?.name||id).join("、")),pmTag(r.auto?"开启":"关闭",r.auto?"success":""),umE(r.levels.join(" / ")),r.auto?umE(r.fallback):"—",umE(r.operator),umE(r.modified),'<div class="um-row-actions">'+umBtn("编辑",'data-um-pref-edit="'+r.id+'"')+umBtn("删除",'data-um-pref-delete="'+r.id+'"',"kd-button-light kd-button-danger")+'</div>']);
+ pa("umPrefTable").innerHTML=umTable(headers,rows,["48px","104px","180px","112px","146px","104px","112px","172px","128px"],"模型偏好自定义规则","um-pref-table");
+ pa("umPrefPager").innerHTML=visible.length?pmPager(umPref.page,max,records.length,"um-pref-page"):"";
+ const c=pa("umPrefTable").querySelector("[data-um-pref-checkall]");if(c&&!all&&!c.disabled){c.indeterminate=visible.some(r=>umPref.selected.has(r.id));umSetChecked(c);}
+}
+function umPrefOpen(existing=null){
+ const d=existing?{...existing,scope:[...existing.scope],levels:[...existing.levels]}:{id:"",scope:[],auto:true,levels:[...umLevels],fallback:"Pro"};
+ umPref.draft=d;umState.modal="preference";umPrefRefresh();
+}
+function umPrefRefresh(){
+ const d=umPref.draft,isDefault=d.id==="default";
+ const scope=isDefault?'<div class="kd-input kd-input-medium is-disabled"><div class="kd-input-wrap"><input class="kd-input-inner" type="text" value="全员" disabled></div></div>':'<div class="um-scope-trigger">'+umBtn("选择用户或部门","data-um-pref-scope","kd-button-secondary")+'<div class="um-selected-scope">'+d.scope.map(id=>pmTag(umPeopleById[id]?.name||id)).join("")+'</div></div>';
+ const levels='<div class="um-choice-list">'+umLevels.map(l=>'<label class="kd-checkbox"><span class="kd-checkbox-input'+(d.levels.includes(l)?' is-checked':'')+'"><span class="kd-checkbox-inner"></span><input class="kd-checkbox-original" type="checkbox" data-um-pref-level="'+l+'"'+(d.levels.includes(l)?' checked':'')+'></span><span>'+l+'</span></label>').join("")+'</div>';
+ const body=umField("适用范围",scope,true,isDefault?"":"选择部门对该部门所有成员生效。")+umField("开启 Auto",'<div class="um-pref-switch">'+umSwitch("prefAuto",d.auto)+'</div>',false,"开启后，用户使用 Auto 模式，系统将按规则自动选择合适模型。")+umField("模型等级",levels,true)+(d.auto&&d.levels.length>1?umField("Auto 默认",amModalSelect("umPrefFallback","Auto 默认",d.levels.map(l=>[l,l]),d.levels.includes(d.fallback)?d.fallback:d.levels[0]),true):"")+'<p id="umPrefError" role="alert" class="um-form-errors" hidden></p>';
+ umOpenDialog(isDefault?"编辑默认规则":d.id?"编辑规则":"添加规则",body,umModalFooter("确认","data-um-pref-save"));umModalBind("umPrefFallback",v=>d.fallback=v);
+}
+function umPrefSave(){
+ const d=umPref.draft;
+ if(d.id!=="default"&&!d.scope.length){pa("umPrefError").hidden=false;pa("umPrefError").textContent="请选择适用范围。";return;}
+ if(!d.levels.length){pa("umPrefError").hidden=false;pa("umPrefError").textContent="请至少选择一个模型等级。";return;}
+ if(!d.levels.includes(d.fallback))d.fallback=d.levels[0];
+ Object.assign(d,{operator:"林若溪",modified:umTime()});
+ if(d.id==="default")umPref.defaultRule=d;
+ else if(d.id){const i=umPref.rules.findIndex(r=>r.id===d.id);if(i>=0)umPref.rules[i]=d;}
+ else{d.id="MP-"+String(++umPref.seq).padStart(4,"0");umPref.rules.unshift(d);}
+ umClose();umPref.draft=null;umRender();showToast("规则已保存");
+}
+// Alerts use session-only notification preferences. No real messages are sent.
+const umAlert={enabled:true,saved:true,conditions:[{type:"percent",value:20}],recipients:["system"],savedConfig:null};
+const umAlertTypes=[["percent","剩余占比"],["amount","剩余数值"]];
+const umRecipientName=id=>id==="system"?"系统管理员":umPeopleById[id]?.name||id;
+function umAlertPanel(){
+ const a=umAlert;
+ const conditions=a.conditions.map((c,i)=>'<div class="um-alert-condition">'+amModalSelect("umAlertType"+i,"触发条件",umAlertTypes,c.type)+'<span>达到</span>'+umNum("umAlertValue"+i,c.value)+'<span>'+(c.type==="percent"?"%":"智点")+' 时推送提醒</span>'+umBtn('<span class="kd-button-icon-content" aria-hidden="true">'+amCloseIcon+'</span>','data-um-alert-remove="'+i+'" aria-label="删除推送时机"','kd-button-light kd-button-icon')+'</div>').join("");
+ const recips=a.recipients.map(id=>'<span class="um-dismiss-chip kd-tag kd-tag--small">'+umE(umRecipientName(id))+umBtn('<span class="kd-button-icon-content" aria-hidden="true">'+amCloseIcon+'</span>','data-um-alert-recipient-delete="'+id+'" aria-label="移除'+umE(umRecipientName(id))+'"','kd-button-light kd-button-icon','s')+'</span>').join("");
+ return '<div>'+pmNotice("总开关关闭后将立即停止推送；推送时机与接收人需在开启状态下点击「保存配置」生效。").replace(/pm-notice-svg1/g,"um-alert-notice-svg1")+'</div><div class="um-alert-layout"><div class="um-alert-config"><section><div class="um-radio-list">'+umRadio("umAlertEnabled","on","开启提醒",a.enabled)+umRadio("umAlertEnabled","off","关闭提醒",!a.enabled)+'</div></section><section><div class="um-preview-head"><h2>推送时机</h2>'+umBtn('<span class="kd-button-prefix-icon">'+palNewIcon+'</span>添加',"data-um-alert-add"+(!a.enabled?" disabled":""),"kd-button-secondary")+'</div><div class="um-alert-conditions" '+(!a.enabled?' inert aria-disabled="true" style="opacity:var(--kd-opacity-disabled)"':"")+'>'+conditions+'</div></section><section><h2>预警接收人</h2><div class="um-inline-row" '+(!a.enabled?' inert aria-disabled="true" style="opacity:var(--kd-opacity-disabled)"':"")+'>'+recips+umBtn("选择接收人","data-um-alert-recipients","kd-button-secondary")+'</div></section><div class="um-alert-footer"><p class="um-form-errors" id="umAlertError" role="alert" hidden></p>'+umBtn("保存配置","data-um-alert-save"+(!a.enabled?" disabled":""),"kd-button-primary","l")+'</div></div><section class="um-alert-preview"><h2>平台通知预览</h2><div class="um-notify-card"><div class="um-notify-head"><strong>额度预警</strong>'+pmTag("紧急","error")+'</div><p>用量额度剩余 '+umE(String(a.conditions[0]?.value??20))+(a.conditions[0]?.type==="amount"?" 智点":"%")+'，请关注使用情况。</p><p class="um-note">今天 09:00</p></div></section></div>';
+}
+function umAlertBind(){
+ if(!umAlert.enabled)return;
+ umAlert.conditions.forEach((c,i)=>paBind("umAlertType"+i,v=>{c.type=v;umRender();}));
+}
+function umAlertSave(){
+ const a=umAlert;
+ if(!a.enabled)return;
+ if(!a.conditions.length||a.conditions.some(c=>c.value===""||!Number.isFinite(Number(c.value))||Number(c.value)<0||(c.type==="percent"&&Number(c.value)>100))){const e=pa("umAlertError");e.hidden=false;e.textContent="请填写有效的推送时机。";return;}
+ if(!a.recipients.length){const e=pa("umAlertError");e.hidden=false;e.textContent="请至少选择一个接收人。";return;}
+ a.savedConfig={enabled:a.enabled,conditions:a.conditions.map(c=>({...c})),recipients:[...a.recipients]};showToast("配置已保存");
+}
+// Custom model usage. Product, model, and function lists are generic fictional fixtures.
+const umModelProducts=umProducts.slice(1).map(p=>[p.id,p.name]);
+const umFunctionOptions=[["f01","企业问答"],["f02","文本生成"],["f03","文档理解"],["f04","智能审核"],["f05","知识检索"]];
+const umModelOptions=[["m01","通用对话模型 V2"],["m02","长文理解模型 V1"],["m03","轻量推理模型 V1"],["m04","文档问答模型 V2"]];
+const umModelTabs=[["default","默认规则"],["user","用户自定义规则"],["function","功能自定义规则"]];
+const umModelLabel=(arr,key)=>arr.find(([id])=>id===key)?.[1]||"—";
+const umModel={tab:"default",product:umModelProducts[0][0],query:"",scopeQuery:[],page:1,seq:2,selected:new Set(),draft:null,
+ records:[
+ {id:"CM-0002",product:umModelProducts[0][0],kind:"default-function",fn:"f03",models:["m02","m04"],type:"unlimited",period:"month",amount:null,note:"",creator:"林若溪",modified:"2026-12-20 10:22"}
+ ]};
+
+// Fictional custom user-model rule records. The function tab remains empty as on the source.
+const umModelRuleNotes=["长文试用","研发验证","文档能力评估","内容审核","阶段联调","项目支持","智能问答试点","运营审核","用量巡检","功能调优","模型稳定性评估","日常使用","知识检索验证","文档生成试点","团队统一配置","专项体验","协作功能验证","服务质量评估","工作流测试","性能对比","阶段验收","限额策略验证"];
+umModel.records.push(...Array.from({length:22},(_,i)=>{
+ const scope=i<14?[umMembers[i].id]:i<18?[umDepartments[i-14].id]:[umMembers[i-18].id,umDepartments[(i-18)%4].id];
+ const modelIds=[["m01"],["m02","m04"],["m03"],["m01","m03"],["m02"],["m01","m04"]][i%6],type=i%7===3?"unlimited":"limit";
+ return {id:"CM-"+String(i+3).padStart(4,"0"),product:umModelProducts[0][0],kind:"user",scope,fn:umFunctionOptions[i%umFunctionOptions.length][0],models:[...modelIds],type,period:i%4===0?"day":"month",amount:type==="limit"?[50,100,160,200,250,300,500][i%7]:null,note:umModelRuleNotes[i],creator:["林若溪","顾言川","夏知衡","唐昕然"][i%4],modified:"2026-12-"+String(17+Math.floor(i/4)).padStart(2,"0")+" "+String(10+i%7).padStart(2,"0")+":"+String((7+i*13)%60).padStart(2,"0")};
+}));
+umModel.seq=24;
+const umModelRuleNote="每位成员在可用模型范围内的消耗单独统计、单独生效，不与同企业其他成员共享额度。";
+const umFunctionRuleNote="每个功能在可用模型范围内的消耗单独统计、单独生效，不与其它功能共享额度。";
+const umCustomUserNote="1. 若多条规则可用模型有重叠，则可用模型取并集；额度按照模型对应规则生效。如：默认规则支持 A、B、C 模型，自定义支持 A、B 模型，则 A、B、C 模型均可用；使用 B 模型时，两条规则都判断。\n2. 自定义规则中，以个人形式设置的配额优先于部门形式生效；同层级中不限额优先生效，否则取限额中最小值生效。如：用户设置了 50 万限额，用户部门设置全员统一 10 万限额，则用户享有 50 万限额。用户若追加一条 80 万限额，仍以 50 万限额优先生效。";
+const umCustomFunctionNote="1. 功能自定义规则优先于默认规则生效，若遇可用模型范围和默认规则有重叠，则可用模型取并集，额度按照模型对应规则生效。如：默认规则支持 A、B、C 模型，自定义支持 A、B 模型，则 A、B、C 模型均可用；使用 B 模型时，两条规则都判断。\n2. 同层级中不限额优先生效，否则取限额中最小值生效。如：功能设置了 50 万限额，功能追加一条 80 万限额，仍以 50 万额度优先生效。";
+function umModelTabMarkup(){
+ return '<div class="kd-tabs kd-tabs-middle um-tabs"><div role="tablist" aria-label="自定义模型用量设置" class="kd-tabs-nav-list">'+umModelTabs.map(([id,title])=>'<button type="button" class="kd-tabs-tab-bar'+(id===umModel.tab?' kd-tabs-tab-bar-active':'')+'" data-um-model-tab="'+id+'" role="tab" id="um-model-tab-'+id+'" aria-selected="'+(id===umModel.tab)+'" tabindex="'+(id===umModel.tab?0:-1)+'"><span class="kd-tabs-tab-bar-label">'+title+'</span><span class="kd-tabs-tab-bar-ink"></span></button>').join("")+'</div></div>';
+}
+function umModelCard(r){
+ return '<article class="um-model-card"><div class="um-model-card-title"><h3>'+umE(umModelLabel(umFunctionOptions,r.fn))+' <span data-kd-hover-label="功能对应的默认使用规则" aria-label="功能对应的默认使用规则" tabindex="0">'+pmInfoIcon+'</span></h3><div class="um-row-actions">'+umBtn("编辑",'data-um-model-edit="'+r.id+'"')+umBtn("删除",'data-um-model-delete="'+r.id+'"',"kd-button-light kd-button-danger")+'</div></div><div class="um-model-card-body"><span class="um-note">模型列表</span><div class="um-model-chips">'+r.models.map(id=>pmTag(umModelLabel(umModelOptions,id))).join("")+'</div><span class="um-note">消耗限制</span><strong>'+(r.type==="limit"?umE(r.amount)+" 百万token / "+umPeriodLabel(r.period):"不限额")+'</strong></div></article>';
+}
+function umModelDefault(){
+ return [["default-user","用户使用规则",umModelRuleNote],["default-function","功能使用规则",umFunctionRuleNote]].map(([kind,title,note])=>{
+ const rows=umModel.records.filter(r=>r.product===umModel.product&&r.kind===kind);
+ return '<section class="um-model-group"><div class="um-model-group-head"><div><h2>'+title+'</h2><p class="um-note">'+note+'</p></div>'+umBtn('<span class="kd-button-prefix-icon" aria-hidden="true">'+palNewIcon+'</span><span class="kd-button-children">新建</span>','data-um-model-new="'+kind+'"',"kd-button-secondary","l")+'</div><div class="um-model-rule-grid">'+rows.map(umModelCard).join("")+'</div>'+'</section>';
+ }).join("");
+}
+function umModelRuleNotice(user){
+ const text=user?"模型范围取并集；个人规则优先于部门规则，同层级不限额优先，否则取最小限额。":"功能自定义规则优先于默认规则；模型范围取并集，同层级不限额优先，否则取最小限额。";
+ const el=pa("pmNoticeTemplate").content.firstElementChild.cloneNode(true);
+ el.classList.add("um-rule-notice");
+ el.querySelector(".kd-message-banner-main").innerHTML='<div class="um-rule-notice-line"><span>'+umE(text)+'</span><button type="button" class="kd-button kd-button-light kd-button-s" data-um-rule-note aria-expanded="false" aria-controls="umRuleFull">规则说明</button></div><p data-um-rule-full id="umRuleFull" hidden>'+umE(user?umCustomUserNote:umCustomFunctionNote)+'</p>';
+ return el.outerHTML.replace(/pm-notice-svg1/g,"um-custom-model-notice");
+}
+function umModelCustom(){
+ const user=umModel.tab==="user";
+ return '<div>'+umModelRuleNotice(user)+'</div><div class="um-tools"><div class="um-tools-start">'+pmSearch("umModelSearch","搜索模型",umModel.query)+(user?umBtn(umModel.scopeQuery.length?umE(umModel.scopeQuery.map(id=>umPeopleById[id]?.name).join("、")):"搜索用户 / 部门","data-um-model-filter","kd-button-secondary","l")+(umModel.scopeQuery.length?umBtn("清除","data-um-model-filter-clear"):""):"")+'</div><div class="um-tools-end">'+umBtn('<span class="kd-button-prefix-icon" aria-hidden="true">'+palNewIcon+'</span>添加','data-um-model-new="'+(user?"user":"function")+'"',"kd-button-primary","l")+'</div></div><div class="um-viewport" id="umModelTable"></div><div class="um-pager" id="umModelPager"></div>';
+}
+function umModelTable(){
+ const user=umModel.tab==="user",q=umModel.query.trim().toLowerCase();
+ const records=umModel.records.filter(r=>r.product===umModel.product&&r.kind===umModel.tab&&(!q||r.models.some(id=>umModelLabel(umModelOptions,id).toLowerCase().includes(q)))&&(!user||!umModel.scopeQuery.length||r.scope?.some(id=>umModel.scopeQuery.includes(id))));
+ const max=Math.max(1,Math.ceil(records.length/10));umModel.page=Math.min(max,umModel.page);
+ const visible=records.slice((umModel.page-1)*10,umModel.page*10),all=visible.length>0&&visible.every(r=>umModel.selected.has(r.id));
+ const headers=[["check",'<div class="um-check-cell">'+umCheck("选择全部","data-um-model-checkall",all,!visible.length)+'</div>'],["id","规则编号"],...(user?[["scope","适用范围"]]:[]),["feature",user?"功能名称":"功能"],["model","模型"],["period","额度周期"],["amount","额度(百万token)"],["remark","备注"],["creator","创建人"],["date","最近修改时间"],["actions","操作"]];
+ const rows=visible.map(r=>['<div class="um-check-cell">'+umCheck("选择 "+r.id,'data-um-model-check="'+r.id+'"',umModel.selected.has(r.id))+'</div>',r.id,...(user?[umE((r.scope||[]).map(id=>umPeopleById[id]?.name||id).join("、"))]:[]),umE(umModelLabel(umFunctionOptions,r.fn)),umE(r.models.map(id=>umModelLabel(umModelOptions,id)).join("、")),r.type==="limit"?umPeriodLabel(r.period):"—",r.type==="limit"?umE(r.amount):"不限额",umE(r.note||"—"),umE(r.creator),umE(r.modified),'<div class="um-row-actions">'+umBtn("编辑",'data-um-model-edit="'+r.id+'"')+umBtn("删除",'data-um-model-delete="'+r.id+'"',"kd-button-light kd-button-danger")+'</div>']);
+ pa("umModelTable").innerHTML=umTable(headers,rows,["48px","100px",...(user?["140px"]:[]),"116px","190px","90px","136px","114px","96px","172px","128px"],"自定义模型用量规则","um-model-table");
+ pa("umModelPager").innerHTML=records.length?pmPager(umModel.page,max,records.length,"um-model-page"):"";
+ const c=pa("umModelTable").querySelector("[data-um-model-checkall]");if(c&&!all&&!c.disabled){c.indeterminate=visible.some(r=>umModel.selected.has(r.id));umSetChecked(c);}
+}
+function umModelPage(){
+ umRoot.innerHTML=umHead("自定义模型用量","usage-mgmt",'<div class="um-product-filter"><span>产品</span>'+pmSelect("umModelProduct","产品",umModelProducts,umModel.product)+'</div>')+umModelTabMarkup()+'<div class="um-main" role="tabpanel" aria-labelledby="um-model-tab-'+umModel.tab+'">'+(umModel.tab==="default"?'<div class="um-panel-scroll">'+umModelDefault()+'</div>':umModelCustom())+'</div>'+umDialogs();
+ paBind("umModelProduct",v=>{umModel.product=v;umModel.query="";umModel.page=1;umModel.selected.clear();umRender();});
+ if(umModel.tab!=="default"){pmBindSearch("umModelSearch",v=>{umModel.query=v;umModel.page=1;umModel.selected.clear();umModelTable();});umModelTable();}
+}
+function umMultiSelect(selected){
+ const displayed=selected.length?selected.map(id=>umModelLabel(umModelOptions,id)).join("、"):"请选择适用模型";
+ return '<div class="um-multi-select kd-input kd-input-medium kd-select" id="umMultiModel"><div class="kd-select-trigger" role="combobox" tabindex="0" aria-label="适用模型" aria-haspopup="listbox" aria-expanded="false" data-um-model-toggle><div class="kd-select-wrap"><div class="kd-select-content"><input readonly tabindex="-1" class="kd-input-inner" id="umMultiValue" value="'+umE(displayed)+'"></div><span class="kd-select-arrow" aria-hidden="true">'+pa("periodTrigger").querySelector(".kd-select-arrow").innerHTML+'</span></div></div><div class="um-multi-panel" role="listbox" aria-multiselectable="true" id="umMultiOptions" hidden>'+umModelOptions.map(([id,name])=>'<label class="um-multi-option" role="option" aria-selected="'+selected.includes(id)+'"><span class="kd-checkbox"><span class="kd-checkbox-input'+(selected.includes(id)?' is-checked':'')+'"><span class="kd-checkbox-inner"></span><input type="checkbox" class="kd-checkbox-original" data-um-model-choice="'+id+'"'+(selected.includes(id)?' checked':'')+'></span><span>'+umE(name)+'</span></span></label>').join("")+'</div></div>';
+}
+function umModelDraftRead(){const d=umModel.draft;if(!d)return;if(pa("umModelAmount"))d.amount=pa("umModelAmount").value;if(pa("umModelRemark"))d.note=pa("umModelRemark").value;}
+function umModelOpen(kind,existing=null){
+ umState.modal="custom-model";umModel.draft=existing?{...existing,scope:[...(existing.scope||[])],models:[...existing.models]}:{id:"",product:umModel.product,kind,scope:[],fn:"",models:[],type:"unlimited",period:"month",amount:"",note:""};umModelRefresh();
+}
+function umModelRefresh(){
+ const d=umModel.draft,user=d.kind==="user",isDefault=d.kind.startsWith("default-"),title=d.id?"编辑规则":user?"添加用户策略":d.kind==="function"?"添加功能规则":d.kind==="default-user"?"新建用户使用规则":"新建功能使用规则";
+ const scopes=user?umField("适用范围",'<div class="um-scope-trigger">'+umBtn("选择用户或部门","data-um-model-scope","kd-button-secondary")+'<div class="um-selected-scope">'+d.scope.map(id=>pmTag(umPeopleById[id]?.name||id)).join("")+'</div></div>',true,"选择部门，对该部门所有成员生效。"):"";
+ const fn=amModalSelect("umModelFn","功能名称",[["","请选择功能名称"],...umFunctionOptions],d.fn||"");
+ const limits=umField("消耗限制",amModalSelect("umModelType","消耗限制",[["unlimited","不限额"],["limit","限额"]],d.type),true)+(d.type==="limit"?'<div class="um-form-inline">'+umField("额度周期",amModalSelect("umModelPeriod","额度周期",[["day","每日"],["month","每月"]],d.period),true)+umField("额度",umNum("umModelAmount",d.amount)+'<p class="um-note">百万token</p>',true)+'</div>':"");
+ const body=scopes+umField("功能名称",fn,true)+umField("适用模型",umMultiSelect(d.models),true)+limits+(isDefault?"":umField("备注",umTextarea("umModelRemark",d.note,user?"如：特殊额度申请":"如：临时调高额度"),false))+'<p id="umModelError" role="alert" class="um-form-errors" hidden></p>';
+ umOpenDialog(title,body,umModalFooter("确定","data-um-model-save"));umModalBind("umModelFn",v=>d.fn=v);umModalBind("umModelType",v=>{umModelDraftRead();d.type=v;umModelRefresh();});umModalBind("umModelPeriod",v=>d.period=v);
+}
+function umMultiToggle(force){
+ const el=pa("umMultiModel"),panel=pa("umMultiOptions");if(!el||!panel)return;
+ const trigger=el.querySelector("[data-um-model-toggle]"),open=force??panel.hidden,body=el.closest(".um-modal-body");if(open&&body)el.classList.toggle("is-up",body.getBoundingClientRect().bottom-el.getBoundingClientRect().bottom<220);
+ panel.hidden=!open;trigger.setAttribute("aria-expanded",String(open));trigger.classList.toggle("is-open",open);
+}
+function umModelSave(){
+ umModelDraftRead();const d=umModel.draft;
+ const error=m=>{pa("umModelError").hidden=false;pa("umModelError").textContent=m;};
+ if(d.kind==="user"&&!d.scope.length)return error("请选择适用范围。");
+ if(!d.fn)return error("请选择功能名称。");
+ if(!d.models.length)return error("请选择适用模型。");
+ if(d.type==="limit"&&(d.amount===""||!Number.isFinite(Number(d.amount))||Number(d.amount)<=0))return error("请输入大于 0 的额度。");
+ d.amount=d.type==="limit"?Number(d.amount):null;d.creator=d.creator||"林若溪";d.modified=umTime();
+ if(d.id){const i=umModel.records.findIndex(r=>r.id===d.id);if(i>=0)umModel.records[i]=d;}
+ else{d.id="CM-"+String(++umModel.seq).padStart(4,"0");umModel.records.unshift(d);}
+ umClose();umModel.draft=null;umRender();showToast("规则已保存");
+}
+// Preview uses a right drawer and only the fictional local rule state; no employee data is looked up.
+function umDialogs(){
+ return '<dialog class="um-modal" id="umDialog" aria-labelledby="umDialogTitle"></dialog><dialog class="um-modal" id="umScopeDialog" aria-labelledby="umScopeDialogTitle"></dialog><input type="file" hidden id="umImportFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">';
+}
+function umEnsureDialogs(){if(!pa("umScopeDialog"))umRoot.insertAdjacentHTML("beforeend",'<dialog class="um-modal" id="umScopeDialog" aria-labelledby="umScopeDialogTitle"></dialog>');if(!pa("umImportFile"))umRoot.insertAdjacentHTML("beforeend",'<input type="file" hidden id="umImportFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">');}
+function umPreviewOpen(){
+ umState.modal="preview";umState.preview={person:"",ranges:new Set(),tab:"member"};umEnsureDialogs();umPreviewRender();
+}
+function umPreviewRender(){
+ const p=umState.preview,d=pa("umDialog");
+ d.className="um-drawer um-modal";
+ const person=umPeopleById[p.person]?.name||"请选择成员";
+ const field='<div class="kd-input kd-input-medium kd-select um-select-placeholder"><div class="kd-select-trigger" role="combobox" aria-label="选择成员" aria-expanded="false" tabindex="0" data-um-preview-pick><div class="kd-select-wrap"><div class="kd-select-content"><input type="text" class="kd-input-inner" readonly tabindex="-1" value="'+umE(person)+'"></div><span class="kd-select-arrow" aria-hidden="true">'+pa("periodTrigger").querySelector(".kd-select-arrow").innerHTML+'</span></div></div></div>';
+ const choices=p.person?umProducts.map(r=>'<label class="kd-checkbox"><span class="kd-checkbox-input'+(p.ranges.has(r.id)?' is-checked':'')+'"><span class="kd-checkbox-inner"></span><input class="kd-checkbox-original" type="checkbox" data-um-preview-range="'+r.id+'"'+(p.ranges.has(r.id)?' checked':'')+'></span><span>'+umE(r.name)+'</span></label>').join(""):"";
+ const tabs='<div class="kd-tabs kd-tabs-middle um-tabs"><div class="kd-tabs-nav-list" role="tablist" aria-label="预览范围">'+umRuleTabs.map(([id,title])=>'<button type="button" role="tab" aria-selected="'+(p.tab===id)+'" class="kd-tabs-tab-bar'+(p.tab===id?' kd-tabs-tab-bar-active':'')+'" data-um-preview-tab="'+id+'"><span class="kd-tabs-tab-bar-label">'+title+'</span><span class="kd-tabs-tab-bar-ink"></span></button>').join("")+'</div></div>';
+ const rangeBody=p.person?'<div class="um-preview-table-grid">'+umProducts.filter(r=>p.ranges.has(r.id)).map(r=>{
+ const matched=r.rules.filter(x=>x.kind===p.tab&&x.scope.includes(p.person)),value=matched.length&&matched.some(x=>x.type==="unlimited")?"不限额":matched.some(x=>x.type==="deny")?"不可消耗额度":matched.length?Math.min(...matched.filter(x=>x.type==="limit").map(x=>x.amount))+" 智点":p.tab==="org"?"—":r.amount==null?"不限额":r.amount+" 智点 / "+umPeriodLabel(r.period);
+ return '<article class="um-preview-rule"><div class="um-preview-info"><strong>'+umE(r.name)+'</strong><span class="um-note">'+(p.tab==="member"?"每人额度":"组织总额")+'</span></div><strong>'+umE(value)+'</strong></article>';
+ }).join("")+'</div>':'<div class="um-preview-empty">请选择成员查看预览</div>';
+ d.innerHTML=umModalHead("额度预览")+'<div class="um-modal-body">'+umField("选择成员",field)+umField("展示范围",'<div class="um-preview-ranges">'+choices+'</div>',false,"可多选，未选中的范围不展示")+tabs+rangeBody+'</div>';
+ if(!d.open)d.showModal();
+}
+function umOpenScopePicker({tabs=["member","dept"],selected=[],single=false,title="选择适用范围",onApply}){
+ umEnsureDialogs();umState.scopePick={org:tabs.length===1&&tabs[0]==="dept",tabs,tab:tabs[0],query:"",selected:new Set(selected),single,title,onApply};umScopeRender();
+}
+function umScopeRender(){
+ const p=umState.scopePick,d=pa("umScopeDialog"),label={member:"成员",group:"用户组",dept:"部门"};
+ const tabs=p.tabs.length>1?'<div class="kd-segmented-controller kd-segmented-controller--filled">'+p.tabs.map(id=>'<div class="kd-segmented-item">'+umBtn(label[id],'data-um-scope-tab="'+id+'"','kd-button-light'+(id===p.tab?' is-active':''))+'</div>').join("")+'</div>':"";
+ d.innerHTML='<div class="kd-modal-header"><h2 class="kd-modal-title" id="umScopeDialogTitle">'+umE(p.title)+'</h2><button type="button" class="kd-modal-close kd-button kd-button-light kd-button-s kd-button-icon" aria-label="关闭" data-um-close-scope><span class="kd-button-icon-content">'+amCloseIcon+'</span></button></div><div class="um-modal-body"><div class="um-scope-cols"><div class="um-scope-col">'+tabs+pmSearch("umScopeSearch","搜索"+label[p.tab],p.query)+'<div id="umScopeList" class="um-selector-list"></div></div><div class="um-scope-col"><p class="um-note" id="umScopeCount">请选择需要添加的数据</p><div class="um-scope-selected" id="umScopeSelected"></div></div></div></div><div class="kd-modal-footer"><div class="kd-modal-footer-right">'+umBtn("取消","data-um-close-scope","kd-button-secondary")+umBtn("确定","data-um-apply-scope","kd-button-primary")+'</div></div>';
+ pmBindSearch("umScopeSearch",v=>{p.query=v;umScopeList();});umScopeList();if(!d.open)d.showModal();
+}
+function umScopeSelected(){
+ const p=umState.scopePick;
+ pa("umScopeCount").textContent=p.selected.size?"已选择 "+p.selected.size+" 项":"请选择需要添加的数据";
+ pa("umScopeSelected").innerHTML=[...p.selected].map(id=>'<div class="um-scope-picked"><span>'+umE(id==="system"?"系统管理员":umPeopleById[id]?.name||id)+'</span>'+umBtn('<span class="kd-button-icon-content" aria-hidden="true">'+amCloseIcon+'</span>','data-um-scope-remove="'+id+'" aria-label="移除已选项"','kd-button-light kd-button-icon','s')+'</div>').join("");
+}
+function umScopeList(){
+ const p=umState.scopePick,q=p.query.trim().toLowerCase(),choice=(p.title==="选择接收人"?[{id:"system",name:"系统管理员",detail:"系统角色"},...umScopeChoices()]:umScopeChoices()).filter(x=>(x.name+x.detail).toLowerCase().includes(q));
+ const row=x=>'<label class="um-selector-row"><span class="kd-checkbox"><span class="kd-checkbox-input'+(p.selected.has(x.id)?' is-checked':'')+'"><span class="kd-checkbox-inner"></span><input type="checkbox" class="kd-checkbox-original" data-um-scope-check="'+x.id+'"'+(p.selected.has(x.id)?' checked':'')+'></span><span>'+umE(x.name)+'</span></span><span class="um-note">'+umE(x.detail)+'</span></label>';
+ pa("umScopeList").innerHTML=choice.length?p.tab==="member"?Array.from(new Set(choice.map(x=>x.detail))).map(group=>'<p class="um-scope-group">'+umE(group)+'</p>'+choice.filter(x=>x.detail===group).map(row).join("")).join(""):choice.map(row).join(""):umEmpty("暂无匹配结果",false);
+ umScopeSelected();
+}
+function umChooseScope(){
+ umReadRuleDraft();const d=umState.ruleDraft;umOpenScopePicker({tabs:d.kind==="org"?["dept"]:["member","group","dept"],selected:d.scope,title:d.kind==="org"?"选择部门":"选择成员 / 用户组 / 部门",onApply:ids=>{d.scope=ids;umRefreshRule();}});
+}
+// Generate a real minimal XLSX template (OOXML, ZIP store), with no company data.
+function umXlsxTemplate(){
+ const encoder=new TextEncoder(),enc=x=>encoder.encode(x),u16=n=>new Uint8Array([n&255,(n>>>8)&255]),u32=n=>new Uint8Array([n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]);
+ const join=parts=>{const a=new Uint8Array(parts.reduce((s,p)=>s+p.length,0));let i=0;for(const p of parts){a.set(p,i);i+=p.length;}return a;};
+ const crc32=arr=>{let c=0xffffffff;for(const x of arr){c^=x;for(let k=0;k<8;k++)c=(c>>>1)^(c&1?0xedb88320:0);}return (c^0xffffffff)>>>0;};
+ const headers=["适用范围","限额类型","额度周期",umState.ruleTab==="org"?"总额（智点）":"每人额度（智点）","备注"],cells=headers.map((h,i)=>'<c r="'+String.fromCharCode(65+i)+'1" t="inlineStr"><is><t>'+h+'</t></is></c>').join("");
+ const files={
+ "[Content_Types].xml":'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+ "_rels/.rels":'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+ "xl/workbook.xml":'<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="额度规则" sheetId="1" r:id="rId1"/></sheets></workbook>',
+ "xl/_rels/workbook.xml.rels":'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
+ "xl/worksheets/sheet1.xml":'<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1">'+cells+'</row></sheetData></worksheet>'};
+ let pos=0;const locals=[],central=[];
+ Object.entries(files).forEach(([name,body])=>{const n=enc(name),data=enc(body),crc=crc32(data),local=join([u32(0x04034b50),u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(n.length),u16(0),n,data]);locals.push(local);central.push(join([u32(0x02014b50),u16(20),u16(20),u16(0),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(n.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(pos),n]));pos+=local.length;});
+ const c=join(central),end=join([u32(0x06054b50),u16(0),u16(0),u16(central.length),u16(central.length),u32(c.length),u32(pos),u16(0)]);
+ return join([...locals,c,end]);
+}
+function umDownloadTemplate(){
+ const blob=new Blob([umXlsxTemplate()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(umState.ruleTab==="org"?"组织":"成员")+"额度规则导入模板.xlsx";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function umDeletePrompt(kind,id){
+ umState.modal="delete";umState.deleteDraft={kind,id};
+ umOpenDialog("确认删除",'<p>确定删除该条自定义规则？</p><p class="um-note">删除后该规则不再生效。</p>',umModalFooter("删除","data-um-do-delete"),"small");
+ const b=pa("umDialog").querySelector("[data-um-do-delete]");b.classList.add("kd-button-danger");
+}
+function umDeleteConfirm(){
+ const d=umState.deleteDraft;if(!d)return;const {kind,id}=d;
+ if(kind==="limit"){const p=umCurrentProduct();p.rules=p.rules.filter(r=>r.id!==id);umState.selected.delete(id);}
+ if(kind==="preference"){umPref.rules=umPref.rules.filter(r=>r.id!==id);umPref.selected.delete(id);}
+ if(kind==="model"){umModel.records=umModel.records.filter(r=>r.id!==id);umModel.selected.delete(id);}
+ umClose();umRender();showToast("规则已删除");
+}
+function umRender(viewName=umState.route){
+ umState.route=viewName;
+ if(viewName==="usage-mgmt"){umHome();return;}
+ if(viewName.startsWith("usage-mgmt/ai/rule/")){
+   const product=viewName.split("/").pop();umState.product=umProducts.some(p=>p.id===product)?product:"all";umRulesPage(umCurrentProduct());umEnsureDialogs();return;
+ }
+ if(viewName==="usage-mgmt/models"){umModelPage();return;}
+ const isLimit=umState.tab==="limit",actions="";
+ const pane=isLimit?'<div class="um-panel-scroll">'+umLimit()+'</div>':umState.tab==="preference"?umPrefPanel():'<div class="um-panel-scroll">'+umAlertPanel()+'</div>';
+ umRoot.innerHTML=umHead("AI 额度用量","usage-mgmt",actions)+umTabMarkup()+'<div class="um-main" id="umPane" role="tabpanel" aria-labelledby="um-tab-'+umState.tab+'">'+pane+'</div>'+umDialogs();
+ if(umState.tab==="preference")umPrefTable();if(umState.tab==="alert")umAlertBind();
+}
+umRoot.addEventListener("click",e=>{
+ const action=e.target.closest("[data-um-model-toggle],[data-um-preview-pick]");
+ if(action){if(action.hasAttribute("data-um-model-toggle")){umMultiToggle();return;}umOpenScopePicker({tabs:["member"],selected:umState.preview.person?[umState.preview.person]:[],single:true,title:"选择成员",onApply:ids=>{umState.preview.person=ids[0]||"";umState.preview.ranges=new Set(ids.length?umProducts.map(p=>p.id):[]);umPreviewRender();}});return;}
+ if(!e.target.closest("#umMultiModel"))umMultiToggle(false);
+ const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+ if("umRuleNote" in d){const detail=pa("umRuleFull"),open=detail.hidden;detail.hidden=!open;b.setAttribute("aria-expanded",String(open));b.textContent=open?"收起说明":"规则说明";return;}
+ if(d.umOpen){umState.tab="limit";umModel.tab="default";showView("usage-mgmt/"+d.umOpen);return;}
+ if(d.umBack){umClose();showView(d.umBack);return;}
+ if(d.umTab&&d.umTab!==umState.tab){umState.tab=d.umTab;umRender();pa("um-tab-"+d.umTab)?.focus({preventScroll:true});return;}
+ if(d.umConfig){Object.assign(umState,{product:d.umConfig,ruleTab:"member",page:1,query:"",editDefault:null,selected:new Set()});showView("usage-mgmt/ai/rule/"+d.umConfig);return;}
+ if("umPreview" in d){umPreviewOpen();return;}
+ if("umClose" in d){umClose();return;}
+ if("umEditDefault" in d){const p=umCurrentProduct();umState.editDefault={type:p.amount==null?"unlimited":"limit",period:p.period||"month",amount:p.amount??""};umRefreshRuleDefaults();return;}
+ if("umCancelDefault" in d){umState.editDefault=null;umRefreshRuleDefaults();return;}
+ if("umSaveDefault" in d){const edit=umState.editDefault,p=umCurrentProduct();if(edit.type==="limit"&&(edit.amount===""||!Number.isSafeInteger(Number(edit.amount))||Number(edit.amount)<=0)){const er=pa("umDefaultError");er.hidden=false;er.textContent="请输入大于 0 的整数额度。";return;}p.amount=edit.type==="limit"?Number(edit.amount):null;p.period=edit.period;p.operator="林若溪";p.modified=umTime();umState.editDefault=null;umRefreshRuleDefaults();showToast("规则已保存");return;}
+ if(d.umRuleTab&&d.umRuleTab!==umState.ruleTab){umState.ruleTab=d.umRuleTab;umState.query="";umState.page=1;umState.selected.clear();umRender();return;}
+ if("pmUmRulePage" in d){umState.page=Number(d.pmUmRulePage);umRuleTable(umCurrentProduct());return;}
+ if("umAddRule" in d){umOpenRule();return;}
+ if(d.umEditRule){const r=umCurrentProduct().rules.find(r=>r.id===d.umEditRule);if(r)umOpenRule(r);return;}
+ if(d.umDeleteRule){umDeletePrompt("limit",d.umDeleteRule);return;}
+ if("umSaveRule" in d){umSaveRule();return;}
+ if("umChooseScope" in d){umChooseScope();return;}
+ if("umTemplate" in d){umDownloadTemplate();return;}
+ if("umImport" in d){umEnsureDialogs();pa("umImportFile").click();return;}
+ if(d.umScopeTab){umState.scopePick.tab=d.umScopeTab;umState.scopePick.query="";umScopeRender();return;}
+ if(d.umScopeRemove){umState.scopePick.selected.delete(d.umScopeRemove);umScopeList();return;}
+ if("umCloseScope" in d){pa("umScopeDialog").close();return;}
+ if("umApplyScope" in d){const p=umState.scopePick,ids=[...p.selected];pa("umScopeDialog").close();p.onApply(ids);umState.scopePick=null;return;}
+ if(d.umPreviewTab){umState.preview.tab=d.umPreviewTab;umPreviewRender();return;}
+ if("umDoDelete" in d){umDeleteConfirm();return;}
+ if("umPrefDefault" in d){umPrefOpen(umPref.defaultRule);return;}
+ if("umPrefAdd" in d){umPrefOpen();return;}
+ if(d.umPrefEdit){const r=umPref.rules.find(r=>r.id===d.umPrefEdit);if(r)umPrefOpen(r);return;}
+ if(d.umPrefDelete){umDeletePrompt("preference",d.umPrefDelete);return;}
+ if("umPrefSave" in d){umPrefSave();return;}
+ if("umPrefScope" in d){umOpenScopePicker({tabs:["member","dept"],selected:umPref.draft.scope,title:"选择用户或部门",onApply:ids=>{umPref.draft.scope=ids;umPrefRefresh();}});return;}
+ if("umPrefFilter" in d){umOpenScopePicker({tabs:["member","dept"],selected:umPref.query,title:"搜索用户 / 部门",onApply:ids=>{umPref.query=ids;umPref.page=1;umRender();}});return;}
+ if("umPrefClear" in d){umPref.query=[];umPref.page=1;umRender();return;}
+ if("pmUmPrefPage" in d){umPref.page=Number(d.pmUmPrefPage);umPrefTable();return;}
+ if("umAlertAdd" in d){umAlert.conditions.push({type:"percent",value:""});umRender();return;}
+ if(d.umAlertRemove!=null){umAlert.conditions.splice(+d.umAlertRemove,1);umRender();return;}
+ if(d.umAlertRecipientDelete){umAlert.recipients=umAlert.recipients.filter(id=>id!==d.umAlertRecipientDelete);umRender();return;}
+ if("umAlertRecipients" in d){umOpenScopePicker({tabs:["member"],selected:umAlert.recipients,title:"选择接收人",onApply:ids=>{umAlert.recipients=ids;umRender();}});return;}
+ if("umAlertSave" in d){umAlertSave();return;}
+ if(d.umModelTab&&d.umModelTab!==umModel.tab){umModel.tab=d.umModelTab;umModel.query="";umModel.scopeQuery=[];umModel.page=1;umModel.selected.clear();umRender();return;}
+ if(d.umModelNew){umModelOpen(d.umModelNew);return;}
+ if(d.umModelEdit){const r=umModel.records.find(r=>r.id===d.umModelEdit);if(r)umModelOpen(r.kind,r);return;}
+ if(d.umModelDelete){umDeletePrompt("model",d.umModelDelete);return;}
+ if("umModelScope" in d){umModelDraftRead();umOpenScopePicker({tabs:["member","dept"],selected:umModel.draft.scope,title:"选择用户或部门",onApply:ids=>{umModel.draft.scope=ids;umModelRefresh();}});return;}
+ if("umModelFilter" in d){umOpenScopePicker({tabs:["member","dept"],selected:umModel.scopeQuery,title:"搜索用户 / 部门",onApply:ids=>{umModel.scopeQuery=ids;umModel.page=1;umRender();}});return;}
+ if("umModelFilterClear" in d){umModel.scopeQuery=[];umModel.page=1;umRender();return;}
+ if("umModelSave" in d){umModelSave();return;}
+ if("pmUmModelPage" in d){umModel.page=Number(d.pmUmModelPage);umModelTable();return;}
+});
+umRoot.addEventListener("input",e=>{
+ const x=e.target;if(x.id==="umDefaultAmount"&&umState.editDefault)umState.editDefault.amount=x.value;
+ if(x.id==="umRuleAmount"&&umState.ruleDraft)umState.ruleDraft.amount=x.value;
+ if(x.id==="umRuleRemark"&&umState.ruleDraft)umState.ruleDraft.note=x.value;
+ if(x.id==="umModelAmount"&&umModel.draft)umModel.draft.amount=x.value;
+ if(x.id==="umModelRemark"&&umModel.draft)umModel.draft.note=x.value;
+ if(x.id.startsWith("umAlertValue")){const i=Number(x.id.slice(12));if(umAlert.conditions[i]){umAlert.conditions[i].value=x.value;const prev=umRoot.querySelector(".um-notify-card>p");if(prev&&i===0)prev.textContent="用量额度剩余 "+x.value+(umAlert.conditions[0].type==="amount"?" 智点":"%")+"，请关注使用情况。";}}
+});
+umRoot.addEventListener("change",e=>{
+ const x=e.target,d=x.dataset;
+ if(d.umScopeCheck){const p=umState.scopePick;if(!p)return;if(x.checked){if(p.single)p.selected.clear();p.selected.add(d.umScopeCheck);}else p.selected.delete(d.umScopeCheck);umScopeList();return;}
+ if(d.umPreviewRange){if(x.checked)umState.preview.ranges.add(d.umPreviewRange);else umState.preview.ranges.delete(d.umPreviewRange);umPreviewRender();return;}
+ if(d.umPrefLevel){const p=umPref.draft;if(x.checked&&!p.levels.includes(d.umPrefLevel))p.levels=umLevels.filter(l=>p.levels.includes(l)||l===d.umPrefLevel);else if(!x.checked)p.levels=p.levels.filter(l=>l!==d.umPrefLevel);if(!p.levels.includes(p.fallback))p.fallback=p.levels[0]||"";umPrefRefresh();return;}
+ if(d.umSwitch==="prefAuto"){umPref.draft.auto=x.checked;umPrefRefresh();return;}
+ if(d.umRadio==="umAlertEnabled"&&x.checked){umAlert.enabled=x.value==="on";if(!umAlert.enabled)umAlert.saved=false;umRender();return;}
+ if(d.umModelChoice){const m=umModel.draft;if(x.checked&&!m.models.includes(d.umModelChoice))m.models.push(d.umModelChoice);else if(!x.checked)m.models=m.models.filter(id=>id!==d.umModelChoice);umSetChecked(x);x.closest("[role=option]")?.setAttribute("aria-selected",String(x.checked));pa("umMultiValue").value=m.models.length?m.models.map(id=>umModelLabel(umModelOptions,id)).join("、"):"请选择适用模型";return;}
+ const selection=(set,id)=>{if(x.checked)set.add(id);else set.delete(id);};
+ if(d.umCheckRule){selection(umState.selected,d.umCheckRule);umRuleTable(umCurrentProduct());return;}
+ if("umCheckAll" in d){umRuleSearchRows(umCurrentProduct()).slice((umState.page-1)*10,umState.page*10).forEach(r=>selection(umState.selected,r.id));umRuleTable(umCurrentProduct());return;}
+ if(d.umPrefCheck){selection(umPref.selected,d.umPrefCheck);umPrefTable();return;}
+ if("umPrefCheckall" in d){umPref.rules.filter(r=>!umPref.query.length||r.scope.some(id=>umPref.query.includes(id))).slice((umPref.page-1)*20,umPref.page*20).forEach(r=>selection(umPref.selected,r.id));umPrefTable();return;}
+ if(d.umModelCheck){selection(umModel.selected,d.umModelCheck);umModelTable();return;}
+ if("umModelCheckall" in d){umModel.records.filter(r=>r.product===umModel.product&&r.kind===umModel.tab).slice((umModel.page-1)*10,umModel.page*10).forEach(r=>selection(umModel.selected,r.id));umModelTable();return;}
+ if(x.id==="umImportFile"&&x.files?.length){const f=x.files[0];if(!f.name.toLowerCase().endsWith(".xlsx")){showToast("请选择 .xlsx 格式文件");}else{showToast("已选择文件；此原型不执行实际导入");}x.value="";}
+});
+umRoot.addEventListener("keydown",e=>{
+ const trigger=e.target.closest("[data-um-model-toggle],[data-um-preview-pick]");
+ if(trigger&&(e.key==="Enter"||e.key===" ")){e.preventDefault();trigger.click();return;}
+ if(e.key==="Escape"&&pa("umMultiOptions")&&!pa("umMultiOptions").hidden){e.preventDefault();e.stopPropagation();umMultiToggle(false);return;}
+ const current=e.target.closest('[role=tab][data-um-tab],[role=tab][data-um-model-tab]');
+ if(current&&["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){e.preventDefault();const tabs=[...current.parentElement.querySelectorAll('[role=tab]')],i=tabs.indexOf(current),idx=e.key==="Home"?0:e.key==="End"?tabs.length-1:(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;tabs[idx]?.click();const next=umRoot.querySelector('[role=tab][aria-selected=true]');next?.focus({preventScroll:true});}
+});
+/* PLATFORM usage-mgmt JS END */
+/* PLATFORM token-plan JS START */
+/* TokenPlan: source-parity view for fictional, local-only project data. */
+const tpRoot=pa("tokenPlanView");
+const tpToday=paToday||"2026-12-18";
+const tpProject={id:"tp-demo-01",name:"研发协作服务",desc:"为团队研发工具与协作助手提供公共模型调用能力。",owner:"周明远",created:"2026-10-28",expiry:"2027-06-30",budget:6800,status:"running",members:[["周明远","项目管理员","2026-10-28 09:20"],["林晓棠","项目成员","2026-11-02 14:35"]]};
+const tpModels=[
+["deepseek-r1","文本","128K","low / medium / high"],["deepseek-v3.2","文本","128K","low / medium / high"],["qwen3-max","文本","262K","low / medium / high"],["qwen3-vl-plus","文本 多模态","262K","—"],["glm-4.6","文本","200K","low / high"],["glm-4.6v","文本 多模态","128K","—"],["kimi-k2","文本","128K","low / medium / high"],["minimax-m2","文本","200K","—"],["doubao-seedream-4.0","生图","—","—"],["doubao-seedance-1.0","生视频","—","—"],["qwen-image","生图","—","—"],["qwen3-32b","文本","128K","—"],["gemini-2.5-flash","文本 多模态","1,000K","low / high"],["gemini-2.5-pro","文本 多模态","1,000K","low / high"],["claude-sonnet-4","文本 多模态","200K","—"],["claude-haiku-4","文本 多模态","200K","—"],["gpt-4.1-mini","文本 多模态","128K","—"],["gpt-4o-mini","文本 多模态","128K","—"],["mimo-v2","文本","128K","—"],["qwen3-embedding","文本","32K","—"],["qwen3-reranker","文本","32K","—"]];
+let tpKeys=[{id:"key-01",name:"协作助手服务",masked:"demo_********_0001",creator:"周明远",created:"2026-10-28 09:23",expiry:tpProject.expiry,enabled:true,remark:"",calls:218460,tokens:3456000000}];
+const tpTabs=["概览","成员管理","API Keys","可用模型","用量日志"];
+const tpState={mode:"list",tab:0,q:"",status:"all",page:1,size:10,keyQ:"",keyStatus:"all",keyPage:1,keySize:10,period:"month",from:tpToday.slice(0,7)+"-01",to:tpToday,grain:"day",featureMetric:"token",modelMetric:"token",hidden:{usage:new Set(),feature:new Set(),model:new Set()},logModel:"all",logKey:"all",logFrom:paShift(tpToday,-6),logTo:tpToday,logPage:1,logSize:20};
+const tpColors=["var(--kd-color-public-normal)","rgb(var(--kd-color-orange-5))","rgb(var(--kd-color-teal-5))","rgb(var(--kd-color-violet-5))","rgb(var(--kd-color-azure-5))","rgb(var(--kd-color-purple-5))"];
+const tpE=v=>pmE(String(v??""));
+const tpStatus=[["all","全部状态"],["running","运行中"],["expired","已到期"],["disabled","已停用"]];
+const tpKeyStatus=[["all","全部状态"],["active","生效中"],["expired","已过期"],["disabled","已停用"]];
+const tpMoney=n=>paMoney(n);
+const tpNum=n=>paNum(Math.round(n));
+const tpPerc=n=>Math.round(n*10)/10+"%";
+const tpRoleNames=()=>tpProject.members.map(m=>m[0]);
+const tpEmpty=(message="暂无使用数据")=>{const element=document.querySelector('.kd-empty-image [data-kdicon="blank_contents_empty"]');return '<div class="kd-empty tp-empty" role="status"><div class="kd-empty-image" aria-hidden="true">'+(element?.outerHTML||"")+'</div><p class="kd-empty-description">'+tpE(message)+'</p></div>';};
+const tpBtn=(name,attr="",tone="kd-button-light")=>pmButton(name,attr,tone);
+const tpSelect=(id,label,options,value,search=false)=>{
+ let m=pmSelect(id,label,options,value).replace("kd-select pa-select","kd-select pa-select tp-select");
+ if(search){const prefix=pa("modelSearchBox").querySelector(".kd-input-prefix")?.outerHTML||"";m=m.replace('<ul class="kd-menu"','<div class="pa-option-search"><label class="kd-input kd-input-medium has-prefix-icon"><span class="kd-input-wrap">'+prefix+'<input class="kd-input-inner" type="search" aria-label="搜索'+label+'" placeholder="搜索'+label+'" autocomplete="off"></span></label><p class="pa-no-match" hidden>暂无匹配</p></div><ul class="kd-menu"');}
+ return m;
+};
+const tpTable=(caption,cols,rows,minWidth=600)=>{const tm=cols.reduce((a,c)=>a+(c[1]||180),0);return '<div class="tp-table-scroll" role="region" aria-label="'+caption+'"><div class="kd-table aihub-flat-table"><table class="kd-table-element tp-table" style="min-width:'+minWidth+'px" aria-label="'+caption+'"><colgroup>'+cols.map(c=>'<col style="width:'+((c[1]||180)/tm*100).toFixed(3)+'%">').join("")+'</colgroup><thead class="kd-table-header"><tr class="kd-table-header-tr">'+cols.map(c=>'<th class="kd-table-header-th" scope="col">'+c[0]+'</th>').join("")+'</tr></thead><tbody class="kd-table-body">'+rows.map(r=>'<tr class="kd-table-row">'+r.map(v=>'<td class="kd-table-cell">'+v+'</td>').join("")+'</tr>').join("")+'</tbody></table></div></div>';};
+function tpPager(kind,total,size,page,choices=[10,20,50,100]){
+ const max=Math.max(1,Math.ceil(total/size)),nums=pmPageList(page,max);
+ const bn=(txt,val,extra="",style="kd-button-light")=>tpBtn(txt,'data-tp-page="'+kind+'" data-tp-p="'+val+'" '+extra,style);
+ return '<div class="tp-footer"><nav class="kd-pagination kd-pagination--align-end pm-pager" aria-label="分页">'+bn("‹",page-1,'aria-label="上一页"'+(page===1?" disabled":""))+nums.map((n,i)=>(i&&n>nums[i-1]+1?"<span>…</span>":"")+bn(n,n,n===page?'aria-current="page"':"",n===page?"kd-button-secondary":"kd-button-light")).join("")+bn("›",page+1,'aria-label="下一页"'+(page>=max?" disabled":""))+'</nav>'+tpSelect("tpSize"+kind,"每页数量",choices.map(n=>[String(n),n+" 条/页"]),String(size))+'</div>';
+}
+const tpGuide=()=>'<button type="button" class="kd-button kd-button-m kd-button-light tp-guide" aria-disabled="true" title="原站指南为内部文档，原型不提供外链" data-kd-hover-label="内部使用指南不在评审原型中开放">TokenPlan 使用指南</button>';
+function tpMonthRows(from,to){
+ if(!from||!to||from>to)return[];
+ const out=[];for(let d=from,i=0;d<=to&&i<367;d=paShift(d,1),i++){const n=Number(d.slice(-2)),m=Number(d.slice(5,7));if(d<tpProject.created)continue;const cost=Number((175+((n*61+m*43)%135)+Math.sin(n)*28).toFixed(2)),token=Math.round(cost*(950000+((n*12971)%160000))),calls=Math.round(cost*51+(n*83)%400);out.push({date:d,cost,token,calls});}
+ return out;
+}
+function tpSum(rows){return rows.reduce((a,r)=>({cost:a.cost+r.cost,token:a.token+r.token,calls:a.calls+r.calls}),{cost:0,token:0,calls:0});}
+Object.assign(tpKeys[0],tpSum(tpMonthRows(tpToday.slice(0,7)+"-01",tpToday)));tpKeys[0].tokens=tpKeys[0].token;
+function tpPeriodRange(){return tpState.period==="year"?[tpToday.slice(0,4)+"-01-01",tpToday]:tpState.period==="custom"?[tpState.from,tpState.to]:[tpToday.slice(0,7)+"-01",tpToday];}
+function tpSeriesRows(rows){
+ if(tpState.grain==="day")return rows.map(r=>({...r,label:r.date.slice(5)}));
+ const map=new Map();for(const r of rows){const x=new Date(r.date+"T12:00:00Z"),key=tpState.grain==="month"?r.date.slice(0,7):paShift(r.date,-((x.getUTCDay()+6)%7));let old=map.get(key)||{date:key,label:key.slice(5),cost:0,token:0,calls:0};old.cost+=r.cost;old.token+=r.token;old.calls+=r.calls;map.set(key,old);}return [...map.values()];
+}
+function tpSeg(group,options,selected){
+ return '<div class="kd-segmented-controller kd-segmented-controller--filled tp-segments" role="radiogroup" aria-label="'+(group==="grain"?"图表时间粒度":"趋势指标")+'">'+options.map(([v,l])=>'<div class="kd-segmented-item'+(v===selected?' is-active':'')+'"><button class="kd-button kd-button-s kd-button-light'+(v===selected?' is-active':'')+'" type="button" role="radio" aria-checked="'+(v===selected)+'" tabindex="'+(v===selected?'0':'-1')+'" data-tp-seg="'+group+'" data-tp-val="'+v+'">'+l+'</button></div>').join("")+'</div>';
+}
+const tpDate=(id,label,value,min,max)=>'<label class="kd-input kd-input-large"><div class="kd-input-wrap"><input class="kd-input-inner" id="'+id+'" type="date" aria-label="'+label+'" value="'+tpE(value)+'" min="'+min+'" max="'+max+'"></div></label>';
+const tpUsageSeries=[["协作助手服务",1]];
+const tpTopModels=tpModels.slice(0,5).map((x,i)=>[x[0],[.47,.25,.14,.09,.05][i]]);
+const tpChartFmt=(n,isCost)=>isCost?tpMoney(n):paCompact(n);
+function tpChart(group,records,series,metric,combo=false){
+ const rows=tpSeriesRows(records);if(!rows.length)return tpEmpty();
+ const paneWidth=pa("tpPane")?.clientWidth||1080,W=Math.max(530,Math.floor(combo?paneWidth-44:paneWidth<930?paneWidth-44:paneWidth*.45-44)),H=235,X=88,R=combo?76:24,Y=18,B=36,w=W-X-R,h=H-Y-B,ds=rows;
+ const visible=series.map((s,i)=>({...s,i}));const maxFor=key=>Math.max(1,...ds.map(r=>r[key]))*1.12;
+ const max=combo?maxFor("token"):maxFor(metric),max2=combo?maxFor("cost"):max;
+ const x=i=>X+w*(i+.5)/ds.length,y=(v,m)=>Y+h-h*v/m;
+ let svg='<svg class="tp-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(combo?"Token 与费用趋势":group==="feature"?"功能趋势":"模型趋势")+'">';
+ for(let k=0;k<=4;k++){const p=Y+h*k/4,num=max*(1-k/4);svg+='<line x1="'+X+'" x2="'+(W-R)+'" y1="'+p+'" y2="'+p+'" stroke="var(--kd-color-line-light)"/><text x="'+(X-7)+'" y="'+(p+4)+'" fill="currentColor" text-anchor="end">'+tpE(tpChartFmt(num,!combo&&metric==="cost"))+'</text>'+(combo?'<text x="'+(W-R+5)+'" y="'+(p+4)+'" fill="currentColor">'+Math.round(max2*(1-k/4))+'元</text>':"");}
+ const stride=Math.max(1,Math.ceil(ds.length/7));
+ ds.forEach((r,i)=>{if(i%stride===0||i===ds.length-1)svg+='<text x="'+x(i)+'" y="'+(H-9)+'" fill="currentColor" text-anchor="middle">'+r.label+'</text>';});
+ if(combo&&!tpState.hidden[group].has("Token")){const bw=Math.max(2,Math.min(22,w/Math.max(ds.length,1)*.48));ds.forEach((r,i)=>svg+='<rect x="'+(x(i)-bw/2)+'" y="'+y(r.token,max)+'" width="'+bw+'" height="'+(Y+h-y(r.token,max))+'" rx="2" fill="'+tpColors[0]+'" opacity=".75"><title>'+r.date+' · '+paCompact(r.token)+'</title></rect>');}
+ for(const s of series){const [name,weight]=s,i=series.indexOf(s);if(tpState.hidden[group].has(name)||(combo&&i===0))continue;const key=combo?"cost":metric,m=combo?max2:max,color=tpColors[i%tpColors.length],points=ds.map((r,j)=>x(j)+","+y(r[key]*weight,m)).join(" ");svg+='<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';ds.forEach((r,j)=>svg+='<circle cx="'+x(j)+'" cy="'+y(r[key]*weight,m)+'" r="3" fill="'+color+'"><title>'+tpE(r.date+" · "+name+" "+tpChartFmt(r[key]*weight,key==="cost"))+'</title></circle>');}
+ svg+='</svg>';
+ return svg+'<div class="tp-legend" role="group" aria-label="趋势图图例">'+series.map(([name],i)=>tpBtn('<span class="tp-legend-dot" style="--tp-color:'+tpColors[i%tpColors.length]+'"></span>'+tpE(name),'data-tp-legend="'+group+'" data-tp-series="'+tpE(name)+'" aria-pressed="'+!tpState.hidden[group].has(name)+'"')).join("")+'</div>';
+}
+function tpSetPeriod(v){tpState.period=v;tpRenderOverview();}
+function tpListRows(){
+ const total=tpSum(tpMonthRows(tpToday.slice(0,7)+"-01",tpToday)),p=tpProject,usage=100*total.cost/p.budget;
+ const shown=(!tpState.q.trim()||p.name.toLowerCase().includes(tpState.q.trim().toLowerCase()))&&(tpState.status==="all"||tpState.status===p.status);
+ const wrap=pa("tpListRows");pa("tpListCount").textContent="共 "+(shown?1:0)+" 个项目";
+ const avatars=pmAvatars([p.owner]);
+ wrap.innerHTML=tpTable("项目列表",[["项目名称"],["项目管理员",136],["月限额",116],["本月已用",224],["有效期",142],["Key 数",78],["可用模型",92],["状态",92],["操作",88]],shown?[[tpE(p.name),'<div class="tp-admin-avatar">'+avatars+'<span>'+tpE(p.owner)+'</span></div>',tpMoney(p.budget),'<div class="tp-progress"><div class="tp-progress-label"><span>'+tpMoney(total.cost)+'</span><span>'+tpPerc(usage)+'</span></div>'+pmMeter(usage)+'</div>',p.expiry+" 到期",tpKeys.length,tpModels.length+" 个",pmTag("运行中","success"),tpBtn("查看",'data-tp-open')]]:[],1100);
+ pa("tpListEmpty").hidden=shown;
+ if(!shown)pa("tpListEmpty").innerHTML=tpEmpty();
+ pa("tpListPager").innerHTML=shown?tpPager("list",1,tpState.size,tpState.page):"";
+ if(shown)paBind("tpSizelist",v=>{tpState.size=+v;tpState.page=1;tpListRows();});
+}
+function tpRenderList(){
+ tpRoot.dataset.tpMode="list";
+ tpRoot.innerHTML='<header class="tp-head"><h1 class="aihub-page-title" id="tokenPlanTitle">TokenPlan</h1><p class="aihub-page-desc">企业按月采购的模型调用额度。在额度下创建项目，项目内创建 API Key 供项目成员调用。</p></header><div class="tp-main"><div class="tp-list-top"><div class="tp-tools-start"><h2 class="aihub-card-title">项目列表</h2><span class="tp-count" id="tpListCount"></span></div><div class="tp-tools-end">'+pmSearch("tpProjectSearch","搜索项目名称",tpState.q)+tpSelect("tpProjectStatus","项目状态",tpStatus,tpState.status)+'</div></div><div id="tpListRows"></div><div class="tp-list-empty" id="tpListEmpty" hidden></div><div id="tpListPager"></div></div>';
+ pmBindSearch("tpProjectSearch",v=>{tpState.q=v;tpState.page=1;tpListRows();});paBind("tpProjectStatus",v=>{tpState.status=v;tpState.page=1;tpListRows();});
+ tpListRows();
+}
+function tpTabsMarkup(){
+ return '<div class="kd-tabs kd-tabs-middle tp-tabs"><div class="kd-tabs-nav-list" role="tablist" aria-label="项目详情">'+tpTabs.map((title,i)=>'<button class="kd-tabs-tab-bar'+(tpState.tab===i?' kd-tabs-tab-bar-active':'')+'" role="tab" id="tpTab'+i+'" aria-selected="'+(tpState.tab===i)+'" aria-controls="tpPane" tabindex="'+(tpState.tab===i?'0':'-1')+'" data-tp-tab="'+i+'"><span class="kd-tabs-tab-bar-label" data-tp-label="'+title+'">'+title+'</span><span class="kd-tabs-tab-bar-ink"></span></button>').join("")+'</div></div>';
+}
+function tpRenderDetail(){
+ tpRoot.dataset.tpMode="detail";
+ const back=document.querySelector("#detailBackOverviewBtn .aihub-back-arrow")?.outerHTML||"‹";
+ tpRoot.innerHTML='<header class="tp-head tp-detail-head"><div class="tp-detail-title">'+tpBtn('<span class="kd-button-icon-content" aria-hidden="true">'+back+'</span>','data-tp-back aria-label="返回项目列表" data-kd-hover-label="返回项目列表"',"kd-button-light kd-button-icon tp-back")+'<h1 class="aihub-page-title" id="tokenPlanTitle" tabindex="-1">'+tpE(tpProject.name)+'</h1>'+pmTag("运行中","success")+'</div><p class="aihub-card-note tp-desc">'+tpE(tpProject.desc)+'</p><div class="tp-meta"><span>项目 ID <strong>'+tpE("TP-000128")+'</strong></span><span>创建于 <strong>'+tpProject.created+' · '+tpE(tpProject.owner)+'</strong></span><span>有效期至 <strong>'+tpProject.expiry+'</strong></span></div>'+tpTabsMarkup()+'</header><div id="tpPane" class="tp-main" role="tabpanel" aria-labelledby="tpTab'+tpState.tab+'"></div><dialog id="tpDialog" aria-labelledby="tpDialogTitle"></dialog>';
+ tpRenderPane();
+}
+function tpRenderPane(){
+ tpRoot.querySelectorAll("[data-tp-tab]").forEach(el=>{let a=+el.dataset.tpTab===tpState.tab;el.setAttribute("aria-selected",a);el.tabIndex=a?0:-1;el.classList.toggle("kd-tabs-tab-bar-active",a);});
+ pa("tpPane").setAttribute("aria-labelledby","tpTab"+tpState.tab);
+ [tpRenderOverview,tpRenderMembers,tpRenderKeys,tpRenderModels,tpRenderLogs][tpState.tab]();
+}
+function tpRenderOverview(){
+ const pane=pa("tpPane");if(!pane)return;
+ const scroll=pane.scrollTop,range=tpPeriodRange(),rows=tpMonthRows(...range),sum=tpSum(rows),prev=tpSum(tpMonthRows(paShift(range[0],-Math.max(1,rows.length)),paShift(range[0],-1))),days=Math.max(1,rows.length),pfx=tpState.period==="month"?"本月":tpState.period==="year"?"本年":"区间内";
+ const foot=(a,b,fmt)=>"上期 "+fmt(b)+" · 环比 "+(b?((a>=b?"+":"")+tpPerc((a-b)/b*100)):"—");
+ const stats=pmStat(pfx+"已消耗费用",tpMoney(sum.cost),"",foot(sum.cost,prev.cost,tpMoney))+pmStat(pfx+" Token 消耗",paCompact(sum.token),"",foot(sum.token,prev.token,paCompact))+pmStat(pfx+"日均费用",tpMoney(sum.cost/days),"",foot(sum.cost/days,prev.cost/days,tpMoney))+pmStat(pfx+"日均调用",tpNum(sum.calls/days),"次",foot(sum.calls/days,prev.calls/days,tpNum))+pmStat(pfx+"使用模型",rows.length?tpTopModels.length:0,"个","上期 "+(prev.calls?tpTopModels.length:0)+" 个 · 环比 —");
+ const feat=tpUsageSeries.map(([n,w])=>[tpE(n),paCompact(sum.token*w)+" · "+tpPerc(w*100),tpMoney(sum.cost*w)+" · "+tpPerc(w*100),tpMoney(sum.cost*w/days)+"/天",paCompact(sum.calls*w)]);
+ const mods=tpTopModels.map(([n,w],i)=>[tpE(n),paCompact(sum.token*w)+" · "+tpPerc(w*100),tpMoney(sum.cost*w)+" · "+tpPerc(w*100),paCompact(sum.calls*w),["99.9%","99.8%","100.0%","99.7%","100.0%"][i]]);
+ pane.innerHTML='<div class="tp-toolbar"><h2 class="aihub-card-title">核心指标</h2><div class="tp-tools-end">'+tpSelect("tpPeriod","用量分析时间范围",[["month","本月"],["year","本年"],["custom","自定义"]],tpState.period)+(tpState.period==="custom"?'<div class="tp-dates">'+tpDate("tpFrom","开始日期",tpState.from,"2025-01-01",tpToday)+'<span>至</span>'+tpDate("tpTo","结束日期",tpState.to,"2025-01-01",tpToday)+'</div>':"")+tpSeg("grain",[["day","按日"],["week","按周"],["month","按月"]],tpState.grain)+'</div></div><div class="tp-kpis">'+stats+'</div><h2 class="aihub-card-title">用量分析</h2><article class="aihub-card tp-chart-card"><h3 class="tp-subtitle">Token &amp; 费用趋势变化</h3>'+tpChart("usage",rows,[["Token",1],["费用",1]],"token",true)+'</article><h2 class="aihub-card-title">功能分析</h2><div class="tp-pair"><article class="aihub-card tp-chart-card"><h3 class="tp-subtitle">TOP功能</h3>'+tpTable("TOP功能",[["功能"],["Token",124],["费用",128],["日均费用",110],["调用",82]],rows.length?feat:[],570)+(rows.length?"":tpEmpty())+'</article><article class="aihub-card tp-chart-card"><div class="tp-chart-head"><h3 class="tp-subtitle">功能 Token &amp; 费用趋势</h3>'+tpSeg("featureMetric",[["token","Token"],["cost","费用"]],tpState.featureMetric)+'</div>'+tpChart("feature",rows,tpUsageSeries,tpState.featureMetric)+'</article></div><h2 class="aihub-card-title">模型分析</h2><div class="tp-pair"><article class="aihub-card tp-chart-card"><h3 class="tp-subtitle">TOP模型</h3>'+tpTable("TOP模型",[["模型"],["Token",124],["费用",128],["调用",90],["成功率",80]],rows.length?mods:[],550)+(rows.length?"":tpEmpty())+'</article><article class="aihub-card tp-chart-card"><div class="tp-chart-head"><h3 class="tp-subtitle">模型 Token &amp; 费用趋势</h3>'+tpSeg("modelMetric",[["token","Token"],["cost","费用"]],tpState.modelMetric)+'</div>'+tpChart("model",rows,tpTopModels,tpState.modelMetric)+'</article></div>';
+ paBind("tpPeriod",v=>{tpSetPeriod(v);pa("tpPeriodTrigger")?.focus({preventScroll:true});});for(const [id,key,other] of [["tpFrom","from","to"],["tpTo","to","from"]])pa(id)?.addEventListener("change",e=>{const val=e.target.value;if(!val)return;tpState[key]=val;if(tpState.from>tpState.to)tpState[other]=val;tpRenderOverview();pa(id)?.focus({preventScroll:true});});pane.scrollTop=scroll;
+}
+function tpRenderMembers(){
+ pa("tpPane").innerHTML='<div class="tp-kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">'+pmStat("项目成员",tpProject.members.length,"人")+pmStat("项目管理员",1,"人")+pmStat("生效 API Key",tpKeys.filter(k=>k.enabled&&k.expiry>=tpToday).length,"个")+'</div>'+tpTable("项目成员",[["姓名"],["项目身份",180],["加入时间",200],["操作",104]],tpProject.members.map(m=>[tpE(m[0]),pmTag(m[1]),m[2],"—"]),650);
+}
+function tpKeyRows(){
+ const list=tpKeys.filter(k=>(!tpState.keyQ.trim()||k.name.toLowerCase().includes(tpState.keyQ.trim().toLowerCase()))&&(tpState.keyStatus==="all"||tpState.keyStatus===(k.expiry<tpToday?"expired":k.enabled?"active":"disabled")));
+ tpState.keyPage=Math.min(tpState.keyPage,Math.max(1,Math.ceil(list.length/tpState.keySize)));
+ const cells=list.slice((tpState.keyPage-1)*tpState.keySize,tpState.keyPage*tpState.keySize).map(k=>[tpE(k.name),'<span class="tp-key-cell">'+tpE(k.masked)+'</span>',tpE(k.creator),k.created,k.expiry,tpNum(k.calls),paCompact(k.tokens),'<label class="kd-switch'+(k.enabled?' is-checked':'')+' is-disabled"><input class="kd-switch-original" type="checkbox" role="switch" aria-label="'+(k.enabled?'停用 ':'启用 ')+tpE(k.name)+'" '+(k.enabled?"checked ":"")+'disabled><span aria-hidden="true" class="kd-switch-handle"></span></label>']);
+ pa("tpKeyTable").innerHTML=tpTable("API Keys",[["Key 名称"],["密钥",158],["创建人",102],["创建时间",156],["有效期",132],["本月调用",114],["本月 tokens",120],["启用",76]],cells,990);
+ pa("tpKeyEmpty").hidden=Boolean(list.length);if(!list.length)pa("tpKeyEmpty").innerHTML=tpEmpty("暂无 API Key");
+ pa("tpKeyPager").innerHTML=list.length?tpPager("key",list.length,tpState.keySize,tpState.keyPage):"";
+ if(list.length)paBind("tpSizekey",v=>{tpState.keySize=+v;tpState.keyPage=1;tpKeyRows();});
+}
+function tpRenderKeys(){
+ pa("tpPane").innerHTML='<div class="tp-list-top"><h2 class="aihub-card-title">API Keys</h2><button type="button" class="kd-button kd-button-primary kd-button-l" data-tp-newkey><span class="kd-button-prefix-icon" aria-hidden="true">'+palNewIcon+'</span><span class="kd-button-children">新建 Key</span></button></div><div class="tp-tools"><div class="tp-tools-start">'+pmSearch("tpKeySearch","搜索 Key 名称",tpState.keyQ)+tpSelect("tpKeyStatus","Key 状态",tpKeyStatus,tpState.keyStatus)+'</div><div class="tp-tools-end">'+tpGuide()+'</div></div><div id="tpKeyTable"></div><div id="tpKeyEmpty" class="tp-list-empty" hidden></div><div id="tpKeyPager"></div>';
+ pmBindSearch("tpKeySearch",v=>{tpState.keyQ=v;tpState.keyPage=1;tpKeyRows();});paBind("tpKeyStatus",v=>{tpState.keyStatus=v;tpState.keyPage=1;tpKeyRows();});tpKeyRows();
+}
+function tpRenderModels(){
+ pa("tpPane").innerHTML='<article class="aihub-card tp-access"><h3 class="tp-subtitle">接入信息</h3><p><span class="tp-note">接入指南</span>'+tpGuide()+'</p></article><h2 class="aihub-card-title">可用模型</h2>'+tpTable("可用模型",[["模型"],["类型",172],["上下文",138],["思考等级",230],["状态",122]],tpModels.map(m=>[tpE(m[0]),m[1].split(" ").map(x=>pmTag(x)).join(" "),m[2],m[3],pmTag("已上架","success")]),730);
+}
+const tpLogRows=Array.from({length:240},(_,i)=>{const d=paShift(tpToday,-Math.floor(i/35)),h=String(23-((i*3)%24)).padStart(2,"0"),m=String(59-((i*7)%60)).padStart(2,"0"),s=String(59-((i*13)%60)).padStart(2,"0"),model=tpTopModels[(i*3)%tpTopModels.length][0],inp=340+((i*997)%13800),out=100+((i*457)%7200),failed=i%31===15;return {date:d,time:d+" "+h+":"+m+":"+s,key:"key-01",model,inp,out,cost:failed?0:(inp+out)*.0000012,duration:460+((i*173)%3300),status:failed?"失败":"成功"};}).sort((a,b)=>b.time.localeCompare(a.time));
+function tpFillLogs(){
+ let records=tpLogRows.filter(r=>r.date>=tpState.logFrom&&r.date<=tpState.logTo&&(tpState.logModel==="all"||r.model===tpState.logModel)&&(tpState.logKey==="all"||r.key===tpState.logKey));
+ tpState.logPage=Math.min(tpState.logPage,Math.max(1,Math.ceil(records.length/tpState.logSize)));
+ pa("tpLogCount").textContent="共 "+records.length+" 条记录";
+ pa("tpLogTable").innerHTML=tpTable("用量日志",[["时间",174],["Key",172],["模型"],["输入 tokens",114],["输出 tokens",114],["费用",110],["耗时",96],["状态",82]],records.slice((tpState.logPage-1)*tpState.logSize,tpState.logPage*tpState.logSize).map(r=>[r.time,tpE(tpKeys.find(k=>k.id===r.key)?.name||"—"),tpE(r.model),tpNum(r.inp),tpNum(r.out),"¥"+r.cost.toFixed(4),(r.duration/1000).toFixed(2)+" s",pmTag(r.status,r.status==="成功"?"success":"danger")]),1030);
+ pa("tpLogEmpty").hidden=Boolean(records.length);if(!records.length)pa("tpLogEmpty").innerHTML=tpEmpty();
+ pa("tpLogPager").innerHTML=records.length?tpPager("log",records.length,tpState.logSize,tpState.logPage):"";
+ if(records.length)paBind("tpSizelog",v=>{tpState.logSize=+v;tpState.logPage=1;tpFillLogs();});
+}
+function tpRenderLogs(){
+ pa("tpPane").innerHTML='<div class="tp-list-top"><h2 class="aihub-card-title">用量日志</h2></div><div class="tp-tools"><div class="tp-tools-start"><div class="tp-log-model">'+tpSelect("tpLogModel","模型",[["all","全部模型"],...tpModels.map(m=>[m[0],m[0]])],tpState.logModel,true)+'</div>'+tpSelect("tpLogKey","Key",[["all","全部 Key"],...tpKeys.map(k=>[k.id,k.name])],tpState.logKey,true)+'<div class="tp-dates">'+tpDate("tpLogFrom","开始日期",tpState.logFrom,paShift(tpToday,-6),tpToday)+'<span>至</span>'+tpDate("tpLogTo","结束日期",tpState.logTo,paShift(tpToday,-6),tpToday)+'</div></div><div class="tp-tools-end"><span class="tp-note">仅支持最近 7 天（'+paShift(tpToday,-6)+' 至 '+tpToday+'）</span></div></div><div class="tp-count" id="tpLogCount"></div><div id="tpLogTable"></div><div id="tpLogEmpty" class="tp-list-empty" hidden></div><div id="tpLogPager"></div>';
+ for(const [id,key] of [["tpLogModel","logModel"],["tpLogKey","logKey"]])paBind(id,v=>{tpState[key]=v;tpState.logPage=1;tpFillLogs();});
+ for(const [id,key,other] of [["tpLogFrom","logFrom","logTo"],["tpLogTo","logTo","logFrom"]])pa(id).addEventListener("change",e=>{let v=e.target.value;if(!v)return;v=v<paShift(tpToday,-6)?paShift(tpToday,-6):v>tpToday?tpToday:v;tpState[key]=v;if(tpState.logFrom>tpState.logTo)tpState[other]=v;pa("tpLogFrom").value=tpState.logFrom;pa("tpLogTo").value=tpState.logTo;tpState.logPage=1;tpFillLogs();});
+ tpFillLogs();
+}
+function tpRender(route="token-plan"){
+ if(route.startsWith("token-plan/")){if(tpState.mode!=="detail"){tpState.tab=0;tpState.hidden={usage:new Set(),feature:new Set(),model:new Set()};}tpState.mode="detail";tpRenderDetail();}else{tpState.mode="list";tpRenderList();}
+}
+function tpModalHead(title){return '<div class="kd-modal-header"><h2 class="kd-modal-title" id="tpDialogTitle">'+title+'</h2><button class="kd-modal-close kd-button kd-button-light kd-button-s kd-button-icon" type="button" data-tp-close aria-label="关闭"><span class="kd-button-icon-content" aria-hidden="true">'+amCloseIcon+'</span></button></div>';}
+function tpRadio(value,label,checked=false){return '<label class="kd-radio"><span class="kd-radio-input'+(checked?' is-checked':'')+'"><span class="kd-radio-inner" aria-hidden="true"></span><input class="kd-radio-original" type="radio" name="tpExpiryMode" value="'+value+'" '+(checked?"checked":"")+'></span><span class="kd-radio-label">'+label+'</span></label>';}
+function tpNewKey(){
+ const d=pa("tpDialog");
+ d.innerHTML=tpModalHead("新建 API Key")+'<form id="tpKeyForm" novalidate><div class="tp-modal-body"><label class="tp-field"><span>Key 名称 <span class="tp-required">*</span></span><span class="kd-input kd-input-medium"><span class="kd-input-wrap"><input class="kd-input-inner" id="tpKeyName" maxlength="40" placeholder="项目内唯一，最多 40 个字符" required></span></span></label><label class="tp-field"><span>备注</span><span class="kd-textarea"><textarea class="kd-textarea-inner" id="tpKeyRemark" rows="2" placeholder="选填"></textarea></span></label><div class="tp-field"><span>有效期模式</span><div class="tp-radio-set" role="radiogroup" aria-label="有效期模式">'+tpRadio("follow","跟随项目（与项目同期）",true)+tpRadio("date","指定日期")+'</div><p class="tp-note" id="tpFollowNote">跟随项目有效期：'+tpProject.expiry+'</p><div class="tp-field" id="tpExpiryField" hidden><span>有效期至 <span class="tp-required">*</span></span>'+tpDate("tpKeyExpiry","有效期至",tpProject.expiry,tpToday,tpProject.expiry)+'<p class="tp-note">不能早于今天，且不得超过项目有效期 '+tpProject.expiry+'</p></div></div><div class="tp-project-owner">归属项目 <strong>'+tpE(tpProject.name)+'</strong> · 月限额 '+tpMoney(tpProject.budget)+'</div>'+pmNotice("创建后密钥只显示一次，请立即保存。")+'<p class="tp-error" id="tpKeyError" hidden role="alert"></p></div><div class="kd-modal-footer"><div class="kd-modal-footer-right">'+tpBtn("取消","data-tp-close","kd-button-secondary")+'<button type="submit" class="kd-button kd-button-m kd-button-primary">创建</button></div></div></form>';d.showModal();pa("tpKeyName").focus();
+}
+tpRoot.addEventListener("submit",e=>{
+ if(e.target.id!=="tpKeyForm")return;e.preventDefault();const name=pa("tpKeyName").value.trim(),mode=tpRoot.querySelector('input[name=tpExpiryMode]:checked')?.value,expiry=mode==="date"?pa("tpKeyExpiry").value:tpProject.expiry,err=pa("tpKeyError");
+ let error=!name?"请输入 Key 名称。":name.length>40?"Key 名称最多 40 个字符。":tpKeys.some(k=>k.name===name)?"Key 名称已存在，请重新输入。":!expiry||expiry<tpToday||expiry>tpProject.expiry?"请选择有效期范围内的日期。":"";
+ if(error){err.textContent=error;err.hidden=false;return;}
+ const i=tpKeys.length+1;tpKeys.push({id:"key-"+String(i).padStart(2,"0"),name,masked:"demo_********_"+String(i).padStart(4,"0"),creator:"林晓棠",created:tpToday+" 10:30",expiry,enabled:true,remark:pa("tpKeyRemark").value,calls:0,tokens:0});
+ tpState.keyQ="";tpState.keyStatus="all";tpState.keyPage=1;tpRenderKeys();
+ const d=pa("tpDialog");d.innerHTML=tpModalHead("API Key 已创建")+'<div class="tp-modal-body"><p class="tp-note">仅原型演示，不生成真实密钥，也不能调用模型。</p><div class="tp-key-preview">DEMO-NOT-A-VALID-KEY-'+String(i).padStart(4,"0")+'</div></div><div class="kd-modal-footer"><div class="kd-modal-footer-right">'+tpBtn("完成","data-tp-close","kd-button-primary")+'</div></div>';
+});
+tpRoot.addEventListener("change",e=>{
+ if(e.target.name!=="tpExpiryMode")return;const selected=e.target.value==="date";pa("tpFollowNote").hidden=selected;pa("tpExpiryField").hidden=!selected;tpRoot.querySelectorAll("input[name=tpExpiryMode]").forEach(x=>x.closest(".kd-radio-input").classList.toggle("is-checked",x.checked));});
+tpRoot.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b||b.disabled)return;const ds=b.dataset;
+ if(Object.hasOwn(ds,"tpOpen"))showView("token-plan/"+tpProject.id);
+ else if(Object.hasOwn(ds,"tpBack"))showView("token-plan");
+ else if(ds.tpTab!==undefined){tpState.tab=+ds.tpTab;tpRenderPane();}
+ else if(ds.tpPage){tpState[ds.tpPage==="list"?"page":ds.tpPage+"Page"]=+ds.tpP;({list:tpListRows,key:tpKeyRows,log:tpFillLogs})[ds.tpPage]();}
+ else if(ds.tpSeg){tpState[ds.tpSeg]=ds.tpVal;tpRenderOverview();tpRoot.querySelector('[data-tp-seg="'+ds.tpSeg+'"][data-tp-val="'+ds.tpVal+'"]')?.focus({preventScroll:true});}
+ else if(ds.tpLegend){const set=tpState.hidden[ds.tpLegend];set.has(ds.tpSeries)?set.delete(ds.tpSeries):set.add(ds.tpSeries);tpRenderOverview();[...tpRoot.querySelectorAll("[data-tp-legend]")].find(x=>x.dataset.tpLegend===ds.tpLegend&&x.dataset.tpSeries===ds.tpSeries)?.focus({preventScroll:true});}
+ else if(Object.hasOwn(ds,"tpNewkey"))tpNewKey();
+ else if(Object.hasOwn(ds,"tpClose"))pa("tpDialog")?.close();
+});
+tpRoot.addEventListener("keydown",e=>{
+ const tab=e.target.closest("[data-tp-tab]");if(tab&&["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){e.preventDefault();const i=+tab.dataset.tpTab,n=e.key==="Home"?0:e.key==="End"?4:(i+(e.key==="ArrowRight"?1:4))%5;const next=pa("tpTab"+n);next.click();next.focus();return;}
+ const seg=e.target.closest("[data-tp-seg]");if(seg&&["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){e.preventDefault();const opts=[...seg.closest("[role=radiogroup]").querySelectorAll("button")],i=opts.indexOf(seg),n=e.key==="Home"?0:e.key==="End"?opts.length-1:(i+(e.key==="ArrowRight"?1:opts.length-1))%opts.length;opts[n].click();}
+});
+tpRoot.addEventListener("close",e=>{if(e.target.id==="tpDialog"){e.target.innerHTML="";tpRoot.querySelector("[data-tp-newkey]")?.focus({preventScroll:true});}},true);
+/* End TokenPlan */
+/* PLATFORM token-plan JS END */
+/* PLATFORM quota-detail JS START */
+/* 额度详情 — read-only local quota fixture. No production data or quota updates. */
+  const qdRoot=pa("quotaDetailView");
+  const qdFixture={enterprise:"星澜科技",reset:"2027-01-01",used:27463.82,product:"协作AI",monthly:null,other:[]};
+  const qdFormat=n=>Number(n).toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2});
+  let qdExpanded=false;
+  const qdCols=[["name","额度名称","25%"],["source","来源","15%"],["quota","额度","15%"],["used","已消耗","15%"],["expires","失效时间","18%"],["state","状态","12%"]];
+  const qdEmpty=()=>{const image=document.querySelector('.kd-empty-image [data-kdicon="blank_contents_empty"]');return '<div class="kd-empty qd-empty" role="status"><div class="kd-empty-image" aria-hidden="true">'+(image?.outerHTML||"")+'</div><p class="kd-empty-description">暂无其他额度</p></div>';};
+  function qdTable(){
+    return '<div class="kd-table aihub-flat-table"><table class="kd-table-element qd-table" aria-label="额度明细"><colgroup>'+qdCols.map(c=>'<col style="inline-size:'+c[2]+'">').join("")+'</colgroup><thead class="kd-table-header"><tr class="kd-table-header-tr">'+qdCols.map(c=>'<th scope="col" class="kd-table-header-th">'+c[1]+'</th>').join("")+'</tr></thead><tbody class="kd-table-body"></tbody></table></div>'+qdEmpty();
+  }
+  function qdExpand(open){
+    qdExpanded=Boolean(open);
+    const trigger=pa("qdExpandBtn"),panel=pa("qdEnterpriseDetails");
+    if(!trigger||!panel)return;
+    trigger.setAttribute("aria-expanded",String(qdExpanded));
+    trigger.querySelector("[data-qd-expand-label]").textContent=qdExpanded?"收起详情":"展开详情";
+    panel.hidden=!qdExpanded;
+  }
+  function qdRender(viewName){
+    if(viewName!=="quota-detail"||!qdRoot)return;
+    const used=qdFormat(qdFixture.used);
+    const notice=pmNotice("个人额度由管理员在限额管理中统一配置，如需调整请联系企业管理员。").replace(/pm-notice-svg1/g,"qd-notice-svg1");
+    qdRoot.innerHTML='<header class="qd-head"><h1 class="aihub-page-title" id="qdTitle">额度详情</h1></header>' +notice+
+      '<div class="qd-stack" id="qdContent">'+
+      '<section class="aihub-card qd-card qd-enterprise" aria-labelledby="qdEnterpriseTitle"><div class="qd-card-heading"><div class="qd-card-title-group"><h2 class="aihub-card-title" id="qdEnterpriseTitle">企业限额</h2>'+pmTag(qdFixture.enterprise)+'</div><div class="qd-card-tools"><span class="qd-meta">下次重置 '+qdFixture.reset+'</span><button id="qdExpandBtn" type="button" data-qd-expand class="kd-button kd-button-m kd-button-light" aria-expanded="false" aria-controls="qdEnterpriseDetails"><span data-qd-expand-label>展开详情</span>' +'</button></div></div><div class="qd-usage"><span class="qd-meta">已消耗</span><div class="qd-value"><strong>'+used+'</strong><span>智点</span></div></div><div id="qdEnterpriseDetails" hidden><div class="qd-limit-row"><span class="qd-limit-title">'+pmE(qdFixture.product)+'</span><div class="qd-limit-data"><span class="qd-meta">月限额</span><span><strong>'+used+'</strong><span class="qd-muted"> / 不限额</span></span></div></div></div></section>'+
+      '<div class="qd-pairs"><section class="aihub-card qd-card qd-pair-card" aria-labelledby="qdPurchaseTitle"><h2 class="aihub-card-title" id="qdPurchaseTitle">个人购买</h2><div class="qd-pair-empty">暂无个人购买加量包</div></section><section class="aihub-card qd-card qd-pair-card" aria-labelledby="qdTrialTitle"><h2 class="aihub-card-title" id="qdTrialTitle">试用额度</h2><div class="qd-pair-empty">暂无试用额度</div></section></div>'+
+      '<section class="aihub-card qd-card qd-detail-card" aria-labelledby="qdDetailsTitle"><div class="qd-card-heading"><div class="qd-card-title-group"><h2 class="aihub-card-title" id="qdDetailsTitle">额度明细</h2>'+pmTag(String(qdFixture.other.length))+'</div><div class="qd-card-tools">'+pmButton("查看消耗明细",'data-qd-consumption',"kd-button-secondary")+'</div></div><div class="qd-viewport">'+qdTable()+'</div></section></div>';
+    qdExpand(qdExpanded);
+  }
+  qdRoot?.addEventListener("click",e=>{
+    const btn=e.target.closest("button");if(!btn)return;
+    if(btn.hasAttribute("data-qd-expand"))qdExpand(!qdExpanded);
+    if(btn.hasAttribute("data-qd-consumption"))showView("usage-log");
+  });
+/* PLATFORM quota-detail JS END */
+  const platformPages = [{route:'admin-perm',root:admRoot,render:admRender},{route:'ticket',root:tkRoot,render:tkRender},{route:'llm-sec',root:secRoot,render:secRender},{route:'quota-detail',root:qdRoot,render:qdRender},{route:'token-plan',root:tpRoot,render:tpRender},{route:'usage-mgmt',root:umRoot,render:umRender}];
   const platformPageFor=name=>platformPages.find(p=>name===p.route||name.startsWith(p.route+"/"));
   function showView(viewName, updateHash, { fromSidebar = false } = {}) {
     hideOverviewHover();
@@ -17065,7 +18209,7 @@ const tkRoot=pa("ticketView");
     modelDetailView.hidden = !isDetail;
     uaRoot.hidden = !isAnalytics;
     const activeRoute = platformPage ? "#"+platformPage.route : isAuthMgmt ? "#auth-mgmt" : isProjectAlert ? "#proj-alert" : isProjectParams ? "#proj-params" : isProjectMgmt ? "#proj-mgmt" : isProject ? "#proj-analysis" : isLog ? "#usage-log" : isAnalytics || analyticsDetail ? "#usage-analysis" : "#overview";
-    document.querySelectorAll('.aihub-sidebar .kd-navigation-item[href="#overview"], .aihub-sidebar .kd-navigation-item[href="#usage-analysis"], .aihub-sidebar .kd-navigation-item[href="#usage-log"], .aihub-sidebar .kd-navigation-item[href="#proj-analysis"], .aihub-sidebar .kd-navigation-item[href="#proj-mgmt"], .aihub-sidebar .kd-navigation-item[href="#proj-params"], .aihub-sidebar .kd-navigation-item[href="#proj-alert"], .aihub-sidebar .kd-navigation-item[href="#auth-mgmt"], .aihub-sidebar .kd-navigation-item[href="#admin-perm"], .aihub-sidebar .kd-navigation-item[href="#ticket"], .aihub-sidebar .kd-navigation-item[href="#llm-sec"]').forEach((link)=>{
+    document.querySelectorAll('.aihub-sidebar .kd-navigation-item[href="#overview"], .aihub-sidebar .kd-navigation-item[href="#usage-analysis"], .aihub-sidebar .kd-navigation-item[href="#usage-log"], .aihub-sidebar .kd-navigation-item[href="#proj-analysis"], .aihub-sidebar .kd-navigation-item[href="#proj-mgmt"], .aihub-sidebar .kd-navigation-item[href="#proj-params"], .aihub-sidebar .kd-navigation-item[href="#proj-alert"], .aihub-sidebar .kd-navigation-item[href="#auth-mgmt"], .aihub-sidebar .kd-navigation-item[href="#admin-perm"], .aihub-sidebar .kd-navigation-item[href="#ticket"], .aihub-sidebar .kd-navigation-item[href="#llm-sec"], .aihub-sidebar .kd-navigation-item[href="#usage-mgmt"], .aihub-sidebar .kd-navigation-item[href="#token-plan"], .aihub-sidebar .kd-navigation-item[href="#quota-detail"]').forEach((link)=>{
       const active=link.getAttribute("href")===activeRoute;
       link.classList.toggle("is-active",active);
       if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
