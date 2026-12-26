@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="aihub-review-build" content="2026-12-26-r7">
+  <meta name="aihub-review-build" content="2026-12-26-r8">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Hub</title>
@@ -9142,6 +9142,10 @@ dialog:modal,dialog:modal :is(.kd-modal-body-wrap,.am-form-body,.adm-body,.adm-p
 #projectAnalysisView .pa-kpis .aihub-kpi-main,.pa-kpis .aihub-kpi-foot {flex-wrap:wrap;gap:var(--kd-spacing-xs);}
 #projectAnalysisView .pa-kpi-bottom {display:grid;gap:var(--kd-spacing-sm);margin-block-start:auto;}
 #projectAnalysisView .pa-duo {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--kd-spacing-lg);}
+#projectAnalysisView .pa-duo .aihub-card-header{flex-wrap:nowrap;align-items:flex-start;}
+#projectAnalysisView .pa-duo .aihub-card-header-left{min-width:0;flex:1;}
+#projectAnalysisView .pa-duo .aihub-card-title{white-space:normal;}
+#projectAnalysisView .pa-card-filter{display:flex;align-items:center;justify-content:flex-start;min-width:0;}
 #projectAnalysisView .pa-chart {block-size:calc(var(--kd-spacing-lg)*17);margin:0;}
 #projectAnalysisView .pa-chart svg {display:block;width:100%;height:100%;}
 #projectAnalysisView .pa-rank {list-style:none;margin:0;padding:0;display:grid;gap:var(--kd-spacing-md);}
@@ -16403,7 +16407,7 @@ _Column</desc><style>
       paCard("消耗与费用趋势",period+" · 柱：总消耗数 · 线：总费用（元）",paSelect("paProject","项目筛选",[["all","全部项目"],...base.map(p=>[p.id,p.name])],paState.project)+paGrainControl(),days.length&&projects.length?'<div class="aihub-chart-wrap pa-chart"><svg id="paTrend" role="img" aria-label="消耗与费用趋势"></svg></div>'+paTrendLegend():aihubEmptyBlock("暂无使用数据"))+
       '<div class="pa-duo">'+paCard("TOP10 项目 Token&费用",period+" · 按费用降序",paMore("token-cost"),paCompare([...rows].sort((a,b)=>b.cost-a.cost).slice(0,10),"cost","token","费用","Token"))+
       (paState.scope==="external"?paCard("TOP10 项目调用与费用",period+" · 按调用量降序",paMore("calls"),paCompare([...rows].sort((a,b)=>b.calls-a.calls).slice(0,10),"calls","cost","调用量","费用")):
-      paCard("TOP10 月额度利用率",paState.month+" · 按利用率降序 · 虚线 90% / 100%",paMonthInput()+paMore("utilization"),paUtil(month.slice(0,10)),paQuotaFlags(month)))+'</div>'+
+      paCard("TOP10 月额度利用率",paState.month+" · 按利用率降序 · 虚线 90% / 100%",paMore("utilization"),'<div class="pa-card-filter">'+paMonthInput()+'</div>'+paUtil(month.slice(0,10)),paQuotaFlags(month)))+'</div>'+
       paCard("TOP10 厂商消耗与模型明细",period+" · 点击厂商筛选模型，再点一次取消",paMore("vendor"),paVendorGraph(vendors)+'<div class="pa-model"><div class="pa-model-head"><h3>TOP10 模型明细</h3><p class="aihub-card-note">'+period+' · '+(paState.vendor==="all"?"全部厂商":paState.vendor)+'</p></div>'+paModelTable()+'</div>')+
       (paState.scope==="internal"?paCard("TOP10 部门&项目概览",period,paMore("dept"),paTable(paFields.dept.cols,paDeptRows(rows).sort((a,b)=>b.cost-a.cost),{tree:true,caption:"部门与项目概览"}))+
       paCard("TOP10 成员信息",period,paMore("member"),paTable(paFields.member.cols,paMemberRows(rows).sort((a,b)=>b.token-a.token).slice(0,10),{caption:"成员信息"})):"");
