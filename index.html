@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="aihub-review-build" content="2026-12-26-r8">
+  <meta name="aihub-review-build" content="2026-12-26-r9">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Hub</title>
@@ -9218,6 +9218,9 @@ dialog:modal,dialog:modal :is(.kd-modal-body-wrap,.am-form-body,.adm-body,.adm-p
 #projectAnalysisView .pa-table .kd-table-header-th {background:var(--kd-color-fill-light);color:var(--kd-color-text-secondary);}
 #projectAnalysisView .pa-table .kd-table-row:is(:last-child,:hover,:has(+ .kd-table-row:hover))>.kd-table-cell {border-block-end-color:transparent;}
 #projectAnalysisView .pa-table .kd-table-cell {font-variant-numeric:tabular-nums;}
+#projectAnalysisView .pa-delta{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--kd-color-text-secondary);}
+#projectAnalysisView .pa-delta[data-tone="error"]{color:var(--kd-color-text-error);}
+#projectAnalysisView .pa-delta[data-tone="success"]{color:var(--kd-color-text-success);}
 #projectAnalysisView .pa-tree {justify-content:start;max-inline-size:100%;}
 #projectAnalysisView .pa-child {padding-inline-start:calc(var(--kd-spacing-lg)*2);}
 #projectAnalysisView .pa-empty {text-align:center;color:var(--kd-color-text-secondary);padding:var(--kd-spacing-lg);}
@@ -16194,6 +16197,11 @@ _Column</desc><style>
       pa("paMonth")?.querySelector(".kd-date-picker-trigger")?.focus({preventScroll:true});
     });
   }
+  function paDeltaMarkup(key,row,precise=false){
+    const v=row[key];
+    const tone=v==null||Number(v)===0?"neutral":(key==="cacheDelta"?Number(v)>0:Number(v)<0)?"success":"error";
+    return '<span class="pa-delta" data-tone="'+tone+'">'+paDisplay(key,row,precise)+'</span>';
+  }
   const paDetailColUnits={name:16,department:12,project:15,cost:10,costDelta:8,token:11,tokenDelta:9,util:11,calls:9,unit:13,cache:7,cacheDelta:9,people:9};
   function paTable(cols,rows,{sort=false,tree=false,caption="",visibleRows=null}={}){
     const weights=cols.map(([k])=>paDetailColUnits[k]||9), units=weights.reduce((a,b)=>a+b,0);
@@ -16208,7 +16216,7 @@ _Column</desc><style>
       return '<th scope="col" class="kd-table-header-th"'+(sortable?' aria-sort="'+current+'"':"")+'>'+(sortable?'<button type="button" class="kd-table-sort-button'+(current==="none"?"":" is-"+current)+'" '+sortAttr+'="'+key+'"><span>'+paEscape(title)+'</span>'+icons+'</button>':paEscape(title))+'</th>';
     }).join("");
     const row=(r,child=false)=>'<tr class="kd-table-row">'+cols.map(([k],i)=>{
-      const content=sort==="model"&&["cost","token"].includes(k)?paModelShare(r,k):paDisplay(k,r,sort===true), textCol=["name","project","department"].includes(k);
+      const content=sort==="model"&&["cost","token"].includes(k)?paModelShare(r,k):k.endsWith("Delta")?paDeltaMarkup(k,r,sort===true):paDisplay(k,r,sort===true), textCol=["name","project","department"].includes(k);
       const tip=sort&&textCol?' data-kd-hover-label="'+paEscape(r[k]??"—")+'" data-kd-hover-truncated':"";
       return '<td class="kd-table-cell'+(child&&i===0?' pa-child':'')+'">'+(i===0&&tree&&r.entries?.length?'<button type="button" class="kd-button kd-button-light kd-button-s pa-tree" data-pa-dept="'+r.id+'" aria-expanded="'+!paState.closed.has(r.id)+'"><span aria-hidden="true">'+(paState.closed.has(r.id)?"▸":"▾")+'</span><span'+tip+'>'+content+'</span></button>':tip?'<span class="pa-detail-label"'+tip+'>'+content+'</span>':content)+'</td>';
     }).join("")+'</tr>';
