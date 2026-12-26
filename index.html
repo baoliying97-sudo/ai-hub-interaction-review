@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="aihub-review-build" content="2026-12-26-r6">
+  <meta name="aihub-review-build" content="2026-12-26-r7">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Hub</title>
@@ -9104,7 +9104,7 @@ dialog:modal,dialog:modal :is(.kd-modal-body-wrap,.am-form-body,.adm-body,.adm-p
 #projectAnalysisView .pa-pinned-head .aihub-page-title-block {padding-inline-start:0;gap:var(--kd-spacing-xs);}
 #projectAnalysisView .aihub-page-desc {margin:0;font-size:var(--kd-font-size-small);line-height:var(--kd-font-line-height-small);}
 #projectAnalysisView :is(#paMain,.pa-overview,.pa-detail,.pa-model) {display:grid;gap:var(--kd-spacing-lg);min-inline-size:0;}
-#projectAnalysisView .pa-overview h2 {margin-inline-start:var(--kd-spacing-sm);}
+#projectAnalysisView .pa-overview > h2 {margin-inline-start:0;}
 #projectAnalysisView .pa-scope {display:flex;align-items:center;justify-content:space-between;gap:var(--kd-spacing-md);flex-wrap:wrap;}
 #projectAnalysisView .pa-scope .kd-tabs-nav-list {display:flex;gap:var(--kd-spacing-lg);}
 #projectAnalysisView .pa-scope [data-pa-label]::after {content:attr(data-pa-label);display:block;block-size:0;overflow:hidden;visibility:hidden;font-weight:var(--kd-font-weight-bold);}
@@ -9747,7 +9747,7 @@ dialog:modal,dialog:modal :is(.kd-modal-body-wrap,.am-form-body,.adm-body,.adm-p
 #ticketView #tkWizardForm .tk-kind-option:not([aria-checked=true]):hover:not(:disabled){background:var(--kd-color-state-hover);}
 #ticketView #tkWizardForm .tk-kind-option:disabled{pointer-events:auto;cursor:not-allowed;}
 #ticketView #tkWizardForm .tk-kind-option[aria-checked=true]:disabled{opacity:1;}
-#ticketView #tkWizardForm .tk-kind-icon{display:grid;place-items:center;inline-size:32px;block-size:32px;flex:none;border-radius:8px;background:#e8f1ff;--kd-color-icon-primary:currentColor;--kd-color-icon-secondary:currentColor;--kd-color-icon-public:currentColor;--kd-color-icon-green-primary:currentColor;color:rgba(var(--kd-color-gray-9),1);}
+#ticketView #tkWizardForm .tk-kind-icon{display:grid;place-items:center;inline-size:32px;block-size:32px;flex:none;border-radius:8px;background:var(--kd-color-state-hover);--kd-color-icon-primary:currentColor;--kd-color-icon-secondary:currentColor;--kd-color-icon-public:currentColor;--kd-color-icon-green-primary:currentColor;color:rgba(var(--kd-color-gray-9),1);}
 #ticketView #tkWizardForm .tk-kind-icon svg{width:16px;height:16px;display:block;}
 #ticketView #tkWizardForm .tk-kind-copy{min-inline-size:0;display:grid;gap:4px;}
 #ticketView #tkWizardForm .tk-kind-title{font-size:13px;line-height:20px;font-weight:600;color:var(--kd-color-text-primary);}
@@ -11068,6 +11068,18 @@ html[dir="rtl"] .kd-link-icon svg[kd_rtl="mirror"] { transform: scaleX(-1); }
 #tokenPlanView .tp-main:has(>.tp-list-empty:not([hidden])){row-gap:0;}
 #tokenPlanView .tp-main:has(>.tp-list-empty:not([hidden]))>:is(.tp-list-top,.tp-tools){margin-block-end:16px;}
 
+/* Page scrollbars: KD component, placed in the existing outer gutter rather than over card edges. */
+.aihub-content-shell.kd-scroll-container{position:relative;}
+#contentPanel.kd-scroll-viewport{margin-inline-end:0;scrollbar-gutter:auto;scrollbar-width:none;padding-inline-end:var(--aihub-panel-inline-inset);}
+#contentPanel.kd-scroll-viewport::-webkit-scrollbar{display:none;}
+.aihub-content-shell > .kd-scrollbar-vertical{inset-inline-end:4px;top:4px;bottom:4px;z-index:5;}
+.aihub-page-scroll-shell{position:relative;display:flex;flex:1 1 0%;min-inline-size:0;min-block-size:0;overflow:visible;}
+.aihub-page-scroll-shell > .kd-scroll-viewport{margin-inline-end:0!important;scrollbar-width:none;scrollbar-gutter:auto!important;padding-inline-end:0!important;min-inline-size:0;flex:1 1 0%;}
+.aihub-page-scroll-shell > .kd-scroll-viewport::-webkit-scrollbar{display:none;}
+.aihub-page-scroll-shell > .kd-scrollbar-vertical{inset-inline-end:-18px;z-index:4;top:0;bottom:0;}
+#usageMgmtView .um-main:has(>.aihub-page-scroll-shell){overflow:visible;}
+#projectAnalysisView:has(>.pa-pinned-head) > .aihub-page-scroll-shell > #paMain{flex:1 1 0%;min-block-size:0;align-content:start;overflow:auto;overscroll-behavior:contain;}
+
 </style>
 </head>
 <body>
@@ -11582,7 +11594,7 @@ _Column</desc><style>
                 <h2 class="aihub-card-title">用量趋势</h2>
               </div>
               <div class="aihub-card-header-right">
-                <div class="kd-segmented-controller kd-segmented-controller--filled" role="radiogroup" aria-label="用量趋势粒度" id="usageGranularitySeg">
+                <div class="kd-segmented-controller kd-segmented-controller--filled" data-size="medium" data-deselectable="false" role="radiogroup" aria-label="用量趋势粒度" id="usageGranularitySeg">
                   <div class="kd-segmented-item is-active"><button type="button" class="kd-button kd-button-s kd-button-light is-active" role="radio" aria-checked="true" tabindex="0" data-gran="day">按日</button></div>
                   <div class="kd-segmented-item"><button type="button" class="kd-button kd-button-s kd-button-light" role="radio" aria-checked="false" tabindex="-1" data-gran="week">按周</button></div>
                   <div class="kd-segmented-item"><button type="button" class="kd-button kd-button-s kd-button-light" role="radio" aria-checked="false" tabindex="-1" data-gran="month">按月</button></div>
@@ -11873,7 +11885,7 @@ _Column</desc><style>
                   <h2 class="aihub-card-title">模型趋势</h2>
                   <span class="aihub-card-note">Top 5 模型 + 其他 · 智点 (万)</span>
                 </div>
-                <div class="kd-segmented-controller kd-segmented-controller--filled" role="radiogroup" aria-label="模型趋势粒度" id="modelGranularitySeg">
+                <div class="kd-segmented-controller kd-segmented-controller--filled" data-size="medium" data-deselectable="false" role="radiogroup" aria-label="模型趋势粒度" id="modelGranularitySeg">
                   <div class="kd-segmented-item is-active"><button type="button" class="kd-button kd-button-s kd-button-light is-active" role="radio" aria-checked="true" tabindex="0" data-gran="day">按日</button></div>
                   <div class="kd-segmented-item"><button type="button" class="kd-button kd-button-s kd-button-light" role="radio" aria-checked="false" tabindex="-1" data-gran="week">按周</button></div>
                   <div class="kd-segmented-item"><button type="button" class="kd-button kd-button-s kd-button-light" role="radio" aria-checked="false" tabindex="-1" data-gran="month">按月</button></div>
@@ -12614,7 +12626,7 @@ _Column</desc><style>
             <div class="aihub-kpi-grid" id="uaKpis" role="group" aria-label="核心指标"></div>
             <section class="aihub-card ua-trend-section" aria-labelledby="uaTrendTitle">
                 <div class="aihub-card-header"><div class="ua-section-head"><h2 class="ua-title" id="uaTrendTitle">用量趋势</h2><div class="aihub-card-note" id="uaTrendScope"></div></div><div id="uaMainGran"><!-- [segmented: default] -->
-<div class="kd-segmented-controller kd-segmented-controller--outlined" role="radiogroup" aria-label="用量趋势时间粒度"><div class="kd-segmented-item is-active" data-name="day"><button class="kd-button kd-button-light kd-button-s is-active" type="button" role="radio" aria-checked="true" tabindex="0"><span>按日</span></button></div><div class="kd-segmented-item" data-name="week"><button class="kd-button kd-button-light kd-button-s" type="button" role="radio" aria-checked="false" tabindex="-1"><span>按周</span></button></div><div class="kd-segmented-item" data-name="month"><button class="kd-button kd-button-light kd-button-s" type="button" role="radio" aria-checked="false" tabindex="-1"><span>按月</span></button></div></div></div></div>
+<div class="kd-segmented-controller kd-segmented-controller--filled" data-size="medium" data-deselectable="false" role="radiogroup" aria-label="用量趋势时间粒度"><div class="kd-segmented-item is-active" data-name="day"><button class="kd-button kd-button-light kd-button-s is-active" type="button" role="radio" aria-checked="true" tabindex="0"><span>按日</span></button></div><div class="kd-segmented-item" data-name="week"><button class="kd-button kd-button-light kd-button-s" type="button" role="radio" aria-checked="false" tabindex="-1"><span>按周</span></button></div><div class="kd-segmented-item" data-name="month"><button class="kd-button kd-button-light kd-button-s" type="button" role="radio" aria-checked="false" tabindex="-1"><span>按月</span></button></div></div></div></div>
                 <div class="aihub-chart-wrap" id="uaMainTrendWrap"><svg class="aihub-chart-svg" id="uaMainPlot" role="group" aria-label="用量消耗趋势"></svg></div>
                 <div class="aihub-chart-legend" id="uaMainLegend" aria-label="用量趋势图例"></div>
             </section>
@@ -12647,7 +12659,7 @@ _Column</desc><style>
                   </section>
                   <section class="aihub-card" aria-labelledby="uaSubplotTitle">
                     <div class="aihub-card-header"><h3 class="ua-subtitle" id="uaSubplotTitle"></h3><div id="uaSubGran"><!-- [segmented: default] -->
-<div class="kd-segmented-controller kd-segmented-controller--outlined" role="radiogroup" aria-label="维度趋势时间粒度"><div class="kd-segmented-item is-active" data-name="day"><button class="kd-button kd-button-light kd-button-s is-active" type="button" role="radio" aria-checked="true" tabindex="0"><span>按日</span></button></div><div class="kd-segmented-item" data-name="week"><button class="kd-button kd-button-light kd-button-s" type="button" role="radio" aria-checked="false" tabindex="-1"><span>按周</span></button></div><div class="kd-segmented-item" data-name="month"><button class="kd-button kd-button-light kd-button-s" type="button" role="radio" aria-checked="false" tabindex="-1"><span>按月</span></button></div></div></div></div>
+<div class="kd-segmented-controller kd-segmented-controller--filled" data-size="medium" data-deselectable="false" role="radiogroup" aria-label="维度趋势时间粒度"><div class="kd-segmented-item is-active" data-name="day"><button class="kd-button kd-button-light kd-button-s is-active" type="button" role="radio" aria-checked="true" tabindex="0"><span>按日</span></button></div><div class="kd-segmented-item" data-name="week"><button class="kd-button kd-button-light kd-button-s" type="button" role="radio" aria-checked="false" tabindex="-1"><span>按周</span></button></div><div class="kd-segmented-item" data-name="month"><button class="kd-button kd-button-light kd-button-s" type="button" role="radio" aria-checked="false" tabindex="-1"><span>按月</span></button></div></div></div></div>
                     <div class="ua-chart"><svg id="uaDimensionPlot" role="group" aria-label="维度用量趋势"></svg><div class="ua-legend" id="uaSubLegend"></div></div>
                   </section>
                 </div>
@@ -15618,7 +15630,7 @@ _Column</desc><style>
     function update() {
       if (destroyed) return;
       var max = maximum();
-      var overflow = max > 1;
+      var overflow = max > 1 && (!host.hasAttribute('data-aihub-scroll-host') || /^(auto|scroll)$/.test(getComputedStyle(host).overflowY));
       shell.classList.toggle('kd-scroll-container-overflow', overflow);
       var panel = !horizontal && shell.closest('.kd-dropdown-panel');
       if (panel) panel.toggleAttribute('data-kd-scrollbar-visible', overflow);
@@ -16710,7 +16722,7 @@ _Column</desc><style>
   const pmFeatureHint="点击功能行或图例查看模型明细与趋势；展开后可点击模型图例显示或隐藏曲线。";
   function pmMetricsUI(group,choices){
     const active=pmS.detailMetrics?.[group]||choices[0][0];
-    return '<div class="kd-segmented-controller kd-segmented-controller--filled pm-chart-metric" role="radiogroup" aria-label="趋势指标">'+choices.map(([v,label])=>{
+    return '<div class="kd-segmented-controller kd-segmented-controller--filled pm-chart-metric" data-size="medium" data-deselectable="false" role="radiogroup" aria-label="趋势指标">'+choices.map(([v,label])=>{
       const on=v===active, cls=on?" is-active":"";
       return '<div class="kd-segmented-item'+cls+'"><button type="button" class="kd-button kd-button-s kd-button-light'+cls+'" role="radio" aria-checked="'+on+'" tabindex="'+(on?0:-1)+'" data-pm-chart-metric="'+group+':'+v+'">'+label+'</button></div>';
     }).join("")+'</div>';
@@ -16976,7 +16988,7 @@ _Column</desc><style>
     try{sessionStorage.setItem(pprStorage,JSON.stringify(pprEdits));}catch{}
   }
   const pprTabs=(items,current,layer,aria,panel)=>'<div class="kd-tabs '+(layer==="scope"?"kd-tabs-middle":"kd-tabs-small")+'"><div class="ppr-tablist kd-tabs-nav-list" role="tablist" aria-label="'+aria+'">'+items.map(([id,name])=>'<button type="button" class="kd-tabs-tab-bar'+(id===current?' kd-tabs-tab-bar-active':'')+'" role="tab" id="ppr-'+layer+'-'+id+'" aria-controls="'+panel+'" aria-selected="'+(id===current)+'" tabindex="'+(id===current?0:-1)+'" data-ppr-'+layer+'="'+id+'"><span class="kd-tabs-tab-bar-label" data-ppr-label="'+pmE(name)+'">'+pmE(name)+'</span><span class="kd-tabs-tab-bar-ink"></span></button>').join("")+'</div></div>';
-  const pprKindSegment=()=>'<div class="kd-segmented-controller kd-segmented-controller--filled ppr-kind-segment" role="radiogroup" aria-label="编码类型">'+pprTypes.map(([id,name])=>{
+  const pprKindSegment=()=>'<div class="kd-segmented-controller kd-segmented-controller--filled ppr-kind-segment" data-size="medium" data-deselectable="false" role="radiogroup" aria-label="编码类型">'+pprTypes.map(([id,name])=>{
     const on=id===pprS.kind,cls=on?" is-active":"";
     return '<div class="kd-segmented-item'+cls+'"><button type="button" class="kd-button kd-button-s kd-button-light'+cls+'" id="ppr-kind-'+id+'" role="radio" aria-checked="'+on+'" tabindex="'+(on?0:-1)+'" data-ppr-kind="'+id+'">'+pmE(name)+'</button></div>';
   }).join("")+'</div>';
@@ -18334,7 +18346,7 @@ function umSetChecked(input){
  const holder=input.closest(".kd-checkbox-input");if(holder){holder.classList.toggle("is-checked",input.checked);holder.classList.toggle("is-indeterminate",input.indeterminate);}
 }
 function umRulesTabs(){
- return '<div class="kd-segmented-controller kd-segmented-controller--filled" role="tablist" aria-label="自定义规则范围">'+umRuleTabs.map(([id,label])=>'<div class="kd-segmented-item">'+umBtn(label,'data-um-rule-tab="'+id+'" role="tab" aria-selected="'+(id===umState.ruleTab)+'"','kd-button-light'+(id===umState.ruleTab?' is-active':''))+'</div>').join("")+'</div>';
+ return '<div class="kd-segmented-controller kd-segmented-controller--filled" data-size="medium" data-deselectable="false" role="tablist" aria-label="自定义规则范围">'+umRuleTabs.map(([id,label])=>'<div class="kd-segmented-item'+(id===umState.ruleTab?' is-active':'')+'">'+umBtn(label,'data-um-rule-tab="'+id+'" role="tab" aria-selected="'+(id===umState.ruleTab)+'"','kd-button-light'+(id===umState.ruleTab?' is-active':''),"s")+'</div>').join("")+'</div>';
 }
 function umRuleSearchRows(p){
  const q=umState.query.trim().toLowerCase();
@@ -18427,7 +18439,7 @@ function umScopeChoices(){const p=umState.scopePick;return p.tab==="member"?umMe
 function umScopeRender(){
  const p=umState.scopePick,d=pa("umScopeDialog");
  const tabChoices=p.org?[["dept","部门"]]:[["member","成员"],["group","用户组"],["dept","部门"]];
- const tabs=tabChoices.length>1?'<div class="kd-segmented-controller kd-segmented-controller--filled">'+tabChoices.map(([id,title])=>'<div class="kd-segmented-item">'+umBtn(title,'data-um-scope-tab="'+id+'"','kd-button-light'+(id===p.tab?' is-active':''))+'</div>').join("")+'</div>':"";
+ const tabs=tabChoices.length>1?'<div class="kd-segmented-controller kd-segmented-controller--filled" data-size="medium" data-deselectable="false">'+tabChoices.map(([id,title])=>'<div class="kd-segmented-item'+(id===p.tab?' is-active':'')+'">'+umBtn(title,'data-um-scope-tab="'+id+'"','kd-button-light'+(id===p.tab?' is-active':''),"s")+'</div>').join("")+'</div>':"";
  d.innerHTML='<div class="kd-modal-header"><h2 class="kd-modal-title" id="umScopeDialogTitle">选择'+(p.org?"部门":"适用范围")+'</h2><button type="button" class="kd-modal-close kd-button kd-button-light kd-button-s kd-button-icon" aria-label="关闭" data-um-close-scope><span class="kd-button-icon-content">'+amCloseIcon+'</span></button></div><div class="um-modal-body um-rule-selector">'+tabs+pmSearch("umScopeSearch","搜索"+(p.tab==="member"?"成员":p.tab==="group"?"用户组":"部门"),p.query)+'<div id="umScopeList" class="um-selector-list"></div><div class="um-note" id="umScopeCount"></div></div><div class="kd-modal-footer"><div class="kd-modal-footer-right">'+umBtn("取消","data-um-close-scope","kd-button-secondary")+umBtn("确定","data-um-apply-scope","kd-button-primary")+'</div></div>';
  pmBindSearch("umScopeSearch",v=>{p.query=v;umScopeList();});umScopeList();
  if(!d.open)d.showModal();
@@ -18728,7 +18740,7 @@ function umOpenScopePicker({tabs=["member","dept"],selected=[],single=false,titl
 }
 function umScopeRender(){
  const p=umState.scopePick,d=pa("umScopeDialog"),label={member:"成员",group:"用户组",dept:"部门"};
- const tabs=p.tabs.length>1?'<div class="kd-segmented-controller kd-segmented-controller--filled">'+p.tabs.map(id=>'<div class="kd-segmented-item">'+umBtn(label[id],'data-um-scope-tab="'+id+'"','kd-button-light'+(id===p.tab?' is-active':''))+'</div>').join("")+'</div>':"";
+ const tabs=p.tabs.length>1?'<div class="kd-segmented-controller kd-segmented-controller--filled" data-size="medium" data-deselectable="false">'+p.tabs.map(id=>'<div class="kd-segmented-item'+(id===p.tab?' is-active':'')+'">'+umBtn(label[id],'data-um-scope-tab="'+id+'"','kd-button-light'+(id===p.tab?' is-active':''),"s")+'</div>').join("")+'</div>':"";
  d.innerHTML='<div class="kd-modal-header"><h2 class="kd-modal-title" id="umScopeDialogTitle">'+umE(p.title)+'</h2><button type="button" class="kd-modal-close kd-button kd-button-light kd-button-s kd-button-icon" aria-label="关闭" data-um-close-scope><span class="kd-button-icon-content">'+amCloseIcon+'</span></button></div><div class="um-modal-body"><div class="um-scope-cols"><div class="um-scope-col">'+tabs+pmSearch("umScopeSearch","搜索"+label[p.tab],p.query)+'<div id="umScopeList" class="um-selector-list"></div></div><div class="um-scope-col"><p class="um-note" id="umScopeCount">请选择需要添加的数据</p><div class="um-scope-selected" id="umScopeSelected"></div></div></div></div><div class="kd-modal-footer"><div class="kd-modal-footer-right">'+umBtn("取消","data-um-close-scope","kd-button-secondary")+umBtn("确定","data-um-apply-scope","kd-button-primary")+'</div></div>';
  pmBindSearch("umScopeSearch",v=>{p.query=v;umScopeList();});umScopeList();if(!d.open)d.showModal();
 }
@@ -18927,7 +18939,7 @@ function tpSeriesRows(rows){
  const map=new Map();for(const r of rows){const x=new Date(r.date+"T12:00:00Z"),key=tpState.grain==="month"?r.date.slice(0,7):paShift(r.date,-((x.getUTCDay()+6)%7));let old=map.get(key)||{date:key,label:key.slice(5),startDate:r.date,endDate:r.date,cost:0,token:0,calls:0};old.endDate=r.date;old.cost+=r.cost;old.token+=r.token;old.calls+=r.calls;map.set(key,old);}return [...map.values()];
 }
 function tpSeg(group,options,selected){
- return '<div class="kd-segmented-controller kd-segmented-controller--filled tp-segments" role="radiogroup" aria-label="'+(group==="grain"?"图表时间粒度":"趋势指标")+'">'+options.map(([v,l])=>'<div class="kd-segmented-item'+(v===selected?' is-active':'')+'"><button class="kd-button kd-button-s kd-button-light'+(v===selected?' is-active':'')+'" type="button" role="radio" aria-checked="'+(v===selected)+'" tabindex="'+(v===selected?'0':'-1')+'" data-tp-seg="'+group+'" data-tp-val="'+v+'">'+l+'</button></div>').join("")+'</div>';
+ return '<div class="kd-segmented-controller kd-segmented-controller--filled tp-segments" data-size="medium" data-deselectable="false" role="radiogroup" aria-label="'+(group==="grain"?"图表时间粒度":"趋势指标")+'">'+options.map(([v,l])=>'<div class="kd-segmented-item'+(v===selected?' is-active':'')+'"><button class="kd-button kd-button-s kd-button-light'+(v===selected?' is-active':'')+'" type="button" role="radio" aria-checked="'+(v===selected)+'" tabindex="'+(v===selected?'0':'-1')+'" data-tp-seg="'+group+'" data-tp-val="'+v+'">'+l+'</button></div>').join("")+'</div>';
 }
 const tpDateTemplate="<div id=\"__ID__\" class=\"kd-date-picker__SIZE____HAS__\" data-tp-date-picker data-date-picker data-value=\"__VALUE__\" data-picker-mode=\"single\" data-today=\"__TODAY__\" data-placeholder=\"请选择日期\" data-start-placeholder=\"开始日期\" data-end-placeholder=\"结束日期\">\n  <button class=\"kd-date-picker-trigger\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"__LABEL__\">\n    <span class=\"kd-date-picker-value\"><span class=\"kd-date-picker-text__PLACEHOLDER__\">__TEXT__</span></span>\n    <span class=\"kd-date-picker-suffix\" aria-hidden=\"true\"><svg data-kdicon=\"calendar\" xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" requiredCustomFeatures=\"data-kd-color-scheme\" km_stroke-width=\"1\" km_darkmode=\"true\" aria-hidden=\"true\"><desc>日历16_日期_transformDateFormat_date</desc><style>.kd-stroke-width-icon-regular { stroke-width: var(--kd-stroke-width-icon-regular, 1px) } .kd-color-icon-primary { fill: var(--kd-color-icon-primary, #333333); stroke: var(--kd-color-icon-primary, #333333); km_fill: #333333; km_stroke: #333333; km_darkmode_fill: #C7C7C7; km_darkmode_stroke: #C7C7C7; }</style><g id=\"__ID__-svg1-date-picker-capability-1-svg1-group-0-cs5\" class=\"kd-color-icon-primary kd-stroke-width-icon-regular\"><path id=\"__ID__-svg1-date-picker-capability-1-svg1-line-cs5\" d=\"M1.5 3C1.5 2.72386 1.72386 2.5 2 2.5H14C14.2761 2.5 14.5 2.72386 14.5 3V13C14.5 13.2761 14.2761 13.5 14 13.5H2C1.72386 13.5 1.5 13.2761 1.5 13V3Z\" fill=\"none\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/><path id=\"__ID__-svg1-date-picker-capability-1-svg1-line_2-cs5\" d=\"M11.5 1.5V3.5\" stroke-linecap=\"round\" fill=\"none\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/><path id=\"__ID__-svg1-date-picker-capability-1-svg1-line_3-cs5\" d=\"M4.5 1.5V3.5\" stroke-linecap=\"round\" fill=\"none\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/><path id=\"__ID__-svg1-date-picker-capability-1-svg1-line_4-cs5\" d=\"M4.5 5.5H11.5\" stroke-linecap=\"round\" fill=\"none\" vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\"/></g></svg></span>\n    <span class=\"kd-date-picker-clear\" data-date-picker-action=\"clear\" role=\"button\" tabindex=\"0\" aria-label=\"清除日期\"><svg data-kdicon=\"clear_normal\" xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" km_stroke-width=\"1\" km_darkmode=\"true\" requiredCustomFeatures=\"data-kd-color-scheme,data-kd-polymorphism\" aria-hidden=\"true\"><desc>清除_清除内容_清除文本</desc><style>.kd-stroke-width-icon-regular { stroke-width: var(--kd-stroke-width-icon-regular, 1px) } .kd-color-icon-primary { fill: var(--kd-color-icon-primary, #333333); stroke: var(--kd-color-icon-primary, #333333); km_fill: #333333; km_stroke: #333333; km_darkmode_fill: #C7C7C7; km_darkmode_stroke: #C7C7C7; } .kd-color-icon-white { fill: var(--kd-color-icon-white, #FFFFFF); stroke: var(--kd-color-icon-white, #FFFFFF); km_fill: #FFFFFF; km_stroke: #FFFFFF; km_darkmode_fill: #C7C7C7; km_darkmode_stroke: #C7C7C7; } .kd-opacity-icon { opacity: var(--kd-opacity-icon, 1) } .kd-opacity-icon:hover { opacity: var(--kd-opacity-icon-hover, 0.72) } .kd-opacity-icon:active { opacity: var(--kd-opacity-icon-active, 0.48) }</style><g class=\"kd-opacity-icon\"><rect width=\"16\" height=\"16\" fill=\"transparent\" pointer-events=\"all\"/><g id=\"__ID__-svg2-date-picker-capability-1-svg2-group-0-cs6\" class=\"kd-color-icon-primary kd-stroke-width-icon-regular\"><path id=\"__ID__-svg2-date-picker-capability-1-svg2-area2-cs6\" opacity=\"0.35\" d=\"M14.75 8C14.75 11.7279 11.7279 14.75 8 14.75C4.27208 14.75 1.25 11.7279 1.25 8C1.25 4.27208 4.27208 1.25 8 1.25C11.7279 1.25 14.75 4.27208 14.75 8Z\" stroke=\"none\"/></g><g id=\"__ID__-svg2-date-picker-capability-1-svg2-group-1-cs6\" class=\"kd-color-icon-white kd-stroke-width-icon-regular\"><path id=\"__ID__-svg2-date-picker-capability-1-svg2-area1-cs6\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M5.21436 6.24995C4.92839 5.96398 4.92838 5.50033 5.21435 5.21436C5.50032 4.92839 5.96398 4.92838 6.24995 5.21435L7.99988 6.96424L9.7498 5.21435C10.0358 4.92838 10.4994 4.92839 10.7854 5.21436C11.0714 5.50033 11.0714 5.96398 10.7854 6.24995L9.03548 7.99982L10.7853 9.7496C11.0713 10.0356 11.0713 10.4992 10.7853 10.7852C10.4993 11.0712 10.0357 11.0712 9.74971 10.7852L7.99988 9.0354L6.25004 10.7852C5.96407 11.0712 5.50041 11.0712 5.21444 10.7852C4.92847 10.4992 4.92847 10.0356 5.21445 9.7496L6.96427 7.99982L5.21436 6.24995Z\" stroke=\"none\"/></g></g></svg></span>\n  </button>\n  <div class=\"kd-date-picker-panel kd-material-group\" role=\"dialog\" aria-label=\"__LABEL__\" data-panel-kind=\"date\" data-disabled-before=\"__MIN__\" data-disabled-after=\"__MAX__\" data-panel-year=\"__YEAR__\" data-panel-month=\"__MONTH__\" data-today=\"__TODAY__\" hidden>\n  <div class=\"kd-date-picker-calendar\" data-view-year=\"__YEAR__\" data-view-month=\"__MONTH__\" data-week-mode=\"false\">\n\n  <div class=\"kd-date-picker-header\" data-nav-unit=\"month\">\n    <div class=\"kd-date-picker-header-fields\">\n      <div class=\"kd-date-picker-header-select\">\n        <button class=\"kd-date-picker-select\" type=\"button\" data-date-picker-action=\"toggle-select\" data-select-kind=\"year\" aria-expanded=\"false\" aria-haspopup=\"listbox\">\n          <span class=\"kd-date-picker-select-label\">__YEAR__年</span><svg data-kdicon=\"arrow_down_s\" xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" requiredCustomFeatures=\"data-kd-color-scheme\" km_stroke-width=\"1\" km_darkmode=\"true\" aria-hidden=\"true\"><desc>下箭头16_大_Pdf_spin_down</desc><style>.kd-stroke-width-icon-bold { stroke-width: var(--kd-stroke-width-icon-bold, 1.2px) } .kd-color-icon-secondary { fill: var(--kd-color-icon-secondary, #757575); stroke: var(--kd-color-icon-secondary, #757575); km_fill: #757575; km_stroke: #757575; km_darkmode_fill: #C7C7C7; km_darkmode_stroke: #C7C7C7; }</style><g id=\"__ID__-svg3-date-picker-capability-1-svg3-group-0-cs1\" class=\"kd-color-icon-secondary kd-stroke-width-icon-bold\"><path id=\"__ID__-svg3-date-picker-capability-1-svg3-area1-cs1\" d=\"M12 6.5L8.00718 10H7.99262L4 6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" vector-effect=\"non-scaling-stroke\"/></g></svg>\n        </button>\n        <div class=\"kd-date-picker-select-menu\" role=\"listbox\" aria-label=\"选择年份\" hidden></div>\n      </div>\n      <div class=\"kd-date-picker-header-select\">\n        <button class=\"kd-date-picker-select\" type=\"button\" data-date-picker-action=\"toggle-select\" data-select-kind=\"month\" aria-expanded=\"false\" aria-haspopup=\"listbox\">\n          <span class=\"kd-date-picker-select-label\">__MONTH__月</span><svg data-kdicon=\"arrow_down_s\" xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" requiredCustomFeatures=\"data-kd-color-scheme\" km_stroke-width=\"1\" km_darkmode=\"true\" aria-hidden=\"true\"><desc>下箭头16_大_Pdf_spin_down</desc><style>.kd-stroke-width-icon-bold { stroke-width: var(--kd-stroke-width-icon-bold, 1.2px) } .kd-color-icon-secondary { fill: var(--kd-color-icon-secondary, #757575); stroke: var(--kd-color-icon-secondary, #757575); km_fill: #757575; km_stroke: #757575; km_darkmode_fill: #C7C7C7; km_darkmode_stroke: #C7C7C7; }</style><g id=\"__ID__-svg4-date-picker-capability-1-svg4-group-0-cs2\" class=\"kd-color-icon-secondary kd-stroke-width-icon-bold\"><path id=\"__ID__-svg4-date-picker-capability-1-svg4-area1-cs2\" d=\"M12 6.5L8.00718 10H7.99262L4 6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" vector-effect=\"non-scaling-stroke\"/></g></svg>\n        </button>\n        <div class=\"kd-date-picker-select-menu\" role=\"listbox\" aria-label=\"选择月份\" hidden></div>\n      </div>\n    </div>\n\n    <div class=\"kd-date-picker-nav\">\n      <button class=\"kd-date-picker-nav-button\" type=\"button\" data-date-picker-action=\"prev\" aria-label=\"上一月\"><svg data-kdicon=\"arrow_left_s\" xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" kd_rtl=\"mirror\" requiredCustomFeatures=\"data-kd-color-scheme,data-kd-rtl-mirror-scheme\" km_stroke-width=\"1\" km_darkmode=\"true\" aria-hidden=\"true\"><desc>左箭头_小</desc><style>.kd-stroke-width-icon-bold { stroke-width: var(--kd-stroke-width-icon-bold, 1.2px) } .kd-color-icon-secondary { fill: var(--kd-color-icon-secondary, #757575); stroke: var(--kd-color-icon-secondary, #757575); km_fill: #757575; km_stroke: #757575; km_darkmode_fill: #C7C7C7; km_darkmode_stroke: #C7C7C7; }</style><g id=\"__ID__-svg5-date-picker-capability-1-svg5-group-0-cs3\" class=\"kd-color-icon-secondary kd-stroke-width-icon-bold\"><path id=\"__ID__-svg5-date-picker-capability-1-svg5-area1-cs3\" d=\"M9.5 12L6 8.00718V7.99262L9.5 4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" vector-effect=\"non-scaling-stroke\"/></g></svg></button>\n      <button class=\"kd-date-picker-today-indicator\" type=\"button\" data-date-picker-action=\"back-to-current\" data-back-to-current-type=\"date\" aria-label=\"回到今天\"><svg data-kdicon=\"round_two_shape\" xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" fill=\"none\" requiredCustomFeatures=\"data-kd-color-scheme\" km_stroke-width=\"1\" km_darkmode=\"true\" aria-hidden=\"true\"><desc>圆形_流程图_联系</desc><style>.kd-stroke-width-icon-regular { stroke-width: var(--kd-stroke-width-icon-regular, 1px) } .kd-color-icon-primary { fill: var(--kd-color-icon-primary, #333333); stroke: var(--kd-color-icon-primary, #333333); km_fill: #333333; km_stroke: #333333; km_darkmode_fill: #C7C7C7; km_darkmode_stroke: #C7C7C7; }</style><g id=\"__ID__-svg6-date-picker-capability-1-svg6-group-0\" class=\"kd-color-icon-primary kd-stroke-width-icon-regular\"><path id=\"__ID__-svg6-date-picker-capability-1-svg6-area1\" d=\"M14.75 8C14.75 11.7279 11.7279 14.75 8 14.75C4.27208 14.75 1.25 11.7279 1.25 8C1.25 4.27208 4.27208 1.25 8 1.25C11.7279 1.25 14.75 4.27208 14.75 8Z\" stroke-linejoin=\"round\" fill=\"none\" vector-effect=\"non-scaling-stroke\"/></g></svg></button>\n      <button class=\"kd-date-picker-nav-button\" type=\"button\" data-date-picker-action=\"next\" aria-label=\"下一月\"><svg data-kdicon=\"arrow_right_s\" xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" kd_rtl=\"mirror\" requiredCustomFeatures=\"data-kd-color-scheme,data-kd-rtl-mirror-scheme\" km_stroke-width=\"1\" km_darkmode=\"true\" aria-hidden=\"true\"><desc>右箭头_小</desc><style>.kd-stroke-width-icon-bold { stroke-width: var(--kd-stroke-width-icon-bold, 1.2px) } .kd-color-icon-secondary { fill: var(--kd-color-icon-secondary, #757575); stroke: var(--kd-color-icon-secondary, #757575); km_fill: #757575; km_stroke: #757575; km_darkmode_fill: #C7C7C7; km_darkmode_stroke: #C7C7C7; }</style><g id=\"__ID__-svg7-date-picker-capability-1-svg7-group-0-cs4\" class=\"kd-color-icon-secondary kd-stroke-width-icon-bold\"><path id=\"__ID__-svg7-date-picker-capability-1-svg7-area1-cs4\" d=\"M6.5 4L10 7.99282V8.00738L6.5 12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" vector-effect=\"non-scaling-stroke\"/></g></svg></button>\n    </div>\n  </div>\n    <div class=\"kd-date-picker-weekdays\" role=\"row\"><span class=\"kd-date-picker-weekday\" role=\"columnheader\">日</span><span class=\"kd-date-picker-weekday\" role=\"columnheader\">一</span><span class=\"kd-date-picker-weekday\" role=\"columnheader\">二</span><span class=\"kd-date-picker-weekday\" role=\"columnheader\">三</span><span class=\"kd-date-picker-weekday\" role=\"columnheader\">四</span><span class=\"kd-date-picker-weekday\" role=\"columnheader\">五</span><span class=\"kd-date-picker-weekday\" role=\"columnheader\">六</span></div>\n    <div class=\"kd-date-picker-grid\" role=\"grid\"></div>\n  </div></div>\n</div>";
 function tpDate(id,label,value,min,max,size="large"){
@@ -19352,6 +19364,24 @@ tpRoot.addEventListener("close",e=>{if(e.target.id==="tpDialog"){e.target.innerH
   logInit();
   window.addEventListener("hashchange", syncDetailRoute);
   syncDetailRoute();
+  const pageScrollHosts=new Set();
+  const rootScrollHost=document.getElementById("contentPanel");
+  function mountPageScrollbars(){
+    for(const host of pageScrollHosts)if(!host.isConnected){window.KdScrollContainer.detach(host);pageScrollHosts.delete(host);}
+    const hosts=[rootScrollHost,...rootScrollHost.querySelectorAll(".sec-overview-scroll,.um-panel-scroll,.pal-form-body,.pm-scroll,#projectAnalysisView:has(>.pa-pinned-head) #paMain")];
+    for(const host of hosts){
+      if(pageScrollHosts.has(host))continue;
+      if(host!==rootScrollHost&&!host.parentElement.classList.contains("aihub-page-scroll-shell")){
+        const shell=document.createElement("div");shell.className="aihub-page-scroll-shell";host.before(shell);shell.appendChild(host);
+      }
+      host.setAttribute("data-aihub-scroll-host","");
+      window.KdScrollContainer.attach(host,{axis:"vertical"});
+      pageScrollHosts.add(host);
+    }
+  }
+  mountPageScrollbars();
+  let pageScrollFrame=0;
+  new MutationObserver(()=>{if(pageScrollFrame)return;pageScrollFrame=requestAnimationFrame(()=>{pageScrollFrame=0;mountPageScrollbars();});}).observe(rootScrollHost,{subtree:true,childList:true});
 
   let resizeRaf = 0;
   window.addEventListener("resize", () => {
